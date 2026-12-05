@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from 'react'
 import '../css/blog.css'
-import BlogPostModal from './BlogPostModal.jsx'
+import { openPost } from '../lib/router.js'
 import { useData } from '../context/DataContext.jsx'
 import { useReveal } from '../lib/useReveal.js'
 import { useText } from '../lib/uiText.js'
@@ -11,7 +11,6 @@ import { hashColor } from './DashShared.jsx'
 const BlogView = () => {
   const { t, postTitle, postBrief } = useText()
   const { posts, postsLoading: loading, postsError: error, fetchPosts } = useData()
-  const [activePost, setActivePost] = useState(null)
   const [query,      setQuery]      = useState('')
   const [tagFilter,  setTagFilter]  = useState('all')
 
@@ -48,7 +47,7 @@ const BlogView = () => {
   return (
     <div className="blog" ref={rootRef}>
 
-      <section className="blog-intro">
+      <section className="blog-intro" data-reveal>
         <span className="section-eyebrow">{t('blog.eyebrow')}</span>
         <h2 className="blog-title">Blog</h2>
         <p className="blog-sub">
@@ -58,7 +57,7 @@ const BlogView = () => {
 
       {!loading && !error && (
         <>
-          <div className="view-filter-bar">
+          <div className="view-filter-bar" data-reveal style={{ '--i': 1 }}>
             <div className="view-search-wrap">
               <HiMagnifyingGlass className="view-search-icon" />
               <input
@@ -80,7 +79,7 @@ const BlogView = () => {
           </div>
 
           {allTags.length > 0 && (
-            <div className="view-tag-pills">
+            <div className="view-tag-pills" data-reveal style={{ '--i': 2 }}>
               <button
                 className={`filter-btn${tagFilter === 'all' ? ' filter-btn--active' : ''}`}
                 onClick={() => setTagFilter('all')}
@@ -107,7 +106,7 @@ const BlogView = () => {
           <div className="ds-grid ds-grid--one">
             <PostShowCard
               post={heroPost}
-              onOpen={setActivePost}
+              onOpen={openPost}
               accent={heroPost.tags?.[0] ? hashColor(heroPost.tags[0].name) : undefined}
               lazy
             />
@@ -132,7 +131,7 @@ const BlogView = () => {
               <PostShowCard
                 key={post.id}
                 post={post}
-                onOpen={setActivePost}
+                onOpen={openPost}
                 dd={`${(i % 2) * 0.12}s`}
                 accent={post.tags?.[0] ? hashColor(post.tags[0].name) : undefined}
                 lazy
@@ -140,10 +139,6 @@ const BlogView = () => {
             ))}
           </div>
         </div>
-      )}
-
-      {activePost && (
-        <BlogPostModal post={activePost} onClose={() => setActivePost(null)} />
       )}
 
     </div>

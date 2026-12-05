@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versione-0.1.5--R061126-blue?style=flat-square" alt="versione"/>
+  <img src="https://img.shields.io/badge/versione-0.1.6--R051226-blue?style=flat-square" alt="versione"/>
   <img src="https://img.shields.io/badge/react-19-61DAFB?style=flat-square&logo=react&logoColor=white" alt="react"/>
   <img src="https://img.shields.io/badge/vite-8-646CFF?style=flat-square&logo=vite&logoColor=white" alt="vite"/>
   <img src="https://img.shields.io/badge/licenza-proprietaria-critical?style=flat-square" alt="licenza"/>
@@ -47,10 +47,16 @@ Non richiede backend: i dati GitHub dei progetti e i post del blog vengono gener
 | **Home** | Apertura in motion design: logo vlT centrato a tutto schermo che si costruisce a linee disegnate, poi nome e slogan "From hypervisor to interface"; il gruppo si riduce nell'header e infine entrano in animazione titolo e card; l'entrata completa si riproduce a ogni caricamento, durante la navigazione interna parte già nello stato finale. Tre card competenze che si espandono da sole, al clic e al passaggio del mouse; card ultimo progetto e ultimo articolo con anteprima animata all'hover; 2 caroselli di mini card che entrano quando compaiono in vista |
 | **About Me** | Profilo con nome animato, pillole di contatto LinkedIn/Email (l'Email apre un modale con oggetto e testo precompilati e modificabili), testo con selettore laterale che segue il paragrafo letto, card «Dove lavoro», certificazioni Credly |
 | **About vlT** | Storia e filosofia del brand vlT, card di competenze infrastruttura e sviluppo |
-| **Progetti** | Card progetto con la stessa animazione hover della home (anteprima con linguaggi, file e commit), ricerca con pulsante di cancellazione, filtro per linguaggio dinamico rispetto alla ricerca, modale con README renderizzato, statistiche e licenza |
-| **Blog** | Card articolo orizzontali con la stessa animazione hover della home (copertina espansa), ricerca con pulsante di cancellazione, filtri per tag dinamici rispetto alla ricerca, lettura in modale con cover image |
+| **Progetti** | Card progetto con la stessa animazione hover della home (anteprima con linguaggi, file e commit), ricerca con pulsante di cancellazione, filtro per linguaggio dinamico rispetto alla ricerca. Ogni progetto ha una pagina dedicata (`/projects/<nome>`) con logo, riferimenti, licenza e due schede: info repo (README) e dettagli (linguaggi, file, commit, release) |
+| **Blog** | Card articolo orizzontali con la stessa animazione hover della home (copertina espansa), ricerca con pulsante di cancellazione, filtri per tag dinamici rispetto alla ricerca. Ogni articolo ha una pagina dedicata con indirizzo breve (`/blog/<slug>`), cover e testo completo |
 
 Tema chiaro/scuro selezionabile dal pulsante in navbar (persistito in localStorage, default sul tema di sistema). Accanto al tema, in navbar, ci sono il cambio lingua italiano/inglese (persistito in localStorage, default sulla lingua del browser; tutti i testi sono nel dizionario `src/lib/uiText.js`) e il pulsante info che apre il modale About. Il logo in footer e le label "Built with React & Vite" / versione aprono il modale **About vlT Website** con logo animato + wordmark "website", versione, build, data aggiornamento e elenco dipendenze.
+
+---
+
+## Indirizzi
+
+Ogni sezione, progetto e articolo ha un proprio indirizzo condivisibile e raggiungibile direttamente: `/about`, `/vlt`, `/projects`, `/projects/<nome>` (scheda dettagli con `#details`), `/blog`, `/blog/<slug>`. La build genera una pagina statica per ciascuno, con titolo e metadati di anteprima, più `404.html` per gli indirizzi non ancora generati.
 
 ---
 
@@ -84,6 +90,7 @@ vlt-website/
 ├── scripts/
 │   ├── fetch-projects.js   # fetch GitHub API → public/projects.json
 │   ├── fetch-posts.js      # fetch RSS Hashnode → public/posts.json
+│   ├── static-pages.js     # plugin Vite: una pagina statica per indirizzo + 404.html
 │   └── fetch-credly.js     # fetch badge Credly → public/credly.json
 │
 ├── .github/
@@ -107,11 +114,16 @@ vlt-website/
     │   ├── nameMotion.js       # animazione del nome dalle iniziali
     │   ├── network.js          # dati dello sfondo a rete
     │   ├── useReveal.js        # ingresso in animazione allo scroll
+    │   ├── router.js           # indirizzi delle pagine (History API)
+    │   ├── slug.js             # slug brevi degli articoli
+    │   ├── pageHtml.js         # preparazione HTML di README e articoli
+    │   ├── themeLogo.js        # logo del progetto adatto al tema
+    │   ├── useScrollFade.js    # sfumatura su tabelle e codice scorrevoli
     │   └── vendorIcons.js      # icone per tecnologia
     ├── context/
     │   └── DataContext.jsx     # lettura JSON statici, caching TTL localStorage
     ├── components/
-    │   ├── App.jsx             # root: routing view a stato, navbar, footer
+    │   ├── App.jsx             # root: routing per indirizzo, navbar, footer
     │   ├── Navbar.jsx
     │   ├── Theme.jsx           # pulsante toggle tema chiaro/scuro
     │   ├── Hero.jsx
@@ -132,8 +144,9 @@ vlt-website/
     │   ├── NetBackdrop.jsx     # sfondo a rete animata
     │   ├── RepoMark.jsx        # filigrana del progetto nelle card
     │   ├── SitePill.jsx        # pill con indirizzo del sito GitHub Pages
-    │   ├── RepoModal.jsx       # modale repo: README + dettagli + licenza
-    │   ├── BlogPostModal.jsx   # modale articolo: hero cover + contenuto completo
+    │   ├── ProjectPage.jsx     # pagina progetto: info repo / dettagli
+    │   ├── PostPage.jsx        # pagina articolo
+    │   ├── PageControls.jsx    # torna indietro e copia link
     │   ├── LicenseModal.jsx    # modale testo licenza (riusato anche da AboutModal)
     │   └── AboutModal.jsx      # modale info sito: logo esteso, versione/build, dipendenze
     ├── css/                    # variabili tema (index.css) + un file per componente/vista
@@ -156,7 +169,7 @@ Tutto il sito usa variabili CSS custom properties definite in `src/css/index.css
 
 Il tema attivo è impostato come `data-theme="dark"|"light"` su `<html>` da `src/lib/theme.js`, letto da `html[data-theme='light'] { ... }` in `index.css` che sovrascrive le variabili. Preferenza persistita in `localStorage` (`vlt-theme`); default `system` (segue `prefers-color-scheme`, con listener per aggiornamenti live). Toggle in navbar (`Theme.jsx`).
 
-Colori intenzionalmente non tematizzati (restano fissi in entrambi i temi): badge LinkedIn, colori linguaggio repo (`LANG_COLORS` in `RepoModal.jsx`), link blu stile GitHub, overlay scuro sulle cover foto in `BlogPostModal`.
+Colori intenzionalmente non tematizzati (restano fissi in entrambi i temi): badge LinkedIn, colori linguaggio repo (`LANG_COLORS` in `ProjectPage.jsx`), link blu stile GitHub, overlay scuro sulle cover foto degli articoli.
 
 ---
 
@@ -248,9 +261,9 @@ Il workflow committa i JSON rigenerati (`permissions: contents: write`) così re
 
 | Campo | Valore |
 |---|---|
-| Versione | 0.1.5 |
-| Build | R061126 |
-| Aggiornato | 6 Novembre 2026 |
+| Versione | 0.1.6 |
+| Build | R051226 |
+| Aggiornato | 5 Dicembre 2026 |
 
 ---
 

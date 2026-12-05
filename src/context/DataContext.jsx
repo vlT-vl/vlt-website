@@ -1,4 +1,6 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react'
+import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react'
+import { registerPosts } from '../lib/router.js'
+import { logoFor, useResolvedTheme } from '../lib/themeLogo.js'
 
 const GITHUB_USER = import.meta.env.VITE_GITHUB_USER
 
@@ -26,7 +28,7 @@ const cacheSet = (key, data) => {
 // Prod: stesso file, servito same-origin da GitHub Pages.
 // Nessun fetch esterno, nessun WAF, nessun Playwright.
 const loadPostsJson = async () => {
-  const res = await fetch(`${import.meta.env.BASE_URL}posts.json`)
+  const res = await fetch(`${import.meta.env.BASE_URL}posts.json`, { cache: 'no-store' })
   if (!res.ok) throw new Error(`posts.json HTTP ${res.status}`)
   return res.json()
 }
@@ -78,15 +80,24 @@ const DataContext = createContext(null)
 
 export const DataProvider = ({ children }) => {
   const [repos,        setRepos]        = useState([])
-  const [repoImages,   setRepoImages]   = useState({})
   const [reposLoading, setReposLoading] = useState(true)
   const [reposError,   setReposError]   = useState(null)
+  const [reposFresh,   setReposFresh]   = useState(false)
 
   const [posts,        setPosts]        = useState([])
   const [postsLoading, setPostsLoading] = useState(false)
   const [postsError,   setPostsError]   = useState(null)
 
+  const [postsFresh,   setPostsFresh]   = useState(false)
+
   const [credly,       setCredly]       = useState(null)
+
+  const theme = useResolvedTheme()
+
+  useMemo(() => registerPosts(posts), [posts])
+  const repoImages = useMemo(() => Object.fromEntries(
+    repos.map(repo => [repo.name, logoFor(repo, theme)]).filter(([, image]) => image)
+  ), [repos, theme])
 
   /* ── Repos list da projects.json generato in CI ── */
   useEffect(() => {
@@ -95,7 +106,6 @@ export const DataProvider = ({ children }) => {
 
     if (cached) {
       setRepos(cached)
-      setRepoImages(Object.fromEntries(cached.map(repo => [repo.name, repo.readmeImage]).filter(([, image]) => image)))
       setReposLoading(false)
     }
 
@@ -104,7 +114,6 @@ export const DataProvider = ({ children }) => {
         const staticRepos = await fetchStaticRepos()
         if (cancelled || staticRepos.length === 0) return
         setRepos(staticRepos)
-        setRepoImages(Object.fromEntries(staticRepos.map(repo => [repo.name, repo.readmeImage]).filter(([, image]) => image)))
         setReposError(null)
         setReposLoading(false)
         cacheSet('gh_repos', staticRepos)
@@ -114,6 +123,7 @@ export const DataProvider = ({ children }) => {
         }
       } finally {
         if (!cancelled && !cached) setReposLoading(false)
+        if (!cancelled) setReposFresh(true)
       }
     }
 
@@ -131,12 +141,11 @@ export const DataProvider = ({ children }) => {
 
   /* ── Blog posts da posts.json (lazy, cached 2h) ── */
   const fetchPosts = useCallback(async () => {
-    if (posts.length > 0) return
+    if (postsFresh) return
     const key    = 'blog_posts'
     const cached = cacheGet(key, TTL.BLOG)
-    if (cached) { setPosts(cached); return }
-
-    setPostsLoading(true)
+    if (cached) setPosts(cached)
+    else setPostsLoading(true)
     setPostsError(null)
     try {
       const data = await loadPostsJson()
@@ -144,12 +153,13 @@ export const DataProvider = ({ children }) => {
       if (!list.length) throw new Error('Nessun articolo trovato nel feed')
       setPosts(list)
       cacheSet(key, list)
+      setPostsFresh(true)
     } catch (e) {
-      setPostsError('blog.error')
+      if (!cached) setPostsError('blog.error')
     } finally {
       setPostsLoading(false)
     }
-  }, [posts.length])
+  }, [postsFresh])
 
   const fetchCredly = useCallback(async () => {
     if (credly) return
@@ -167,9 +177,9 @@ export const DataProvider = ({ children }) => {
 
   return (
     <DataContext.Provider value={{
-      repos, repoImages, reposLoading, reposError,
+      repos, repoImages, reposLoading, reposError, reposFresh,
       fetchRepoDash, fetchReadme,
-      posts, postsLoading, postsError, fetchPosts,
+      posts, postsLoading, postsError, postsFresh, fetchPosts,
       credly, fetchCredly,
     }}>
       {children}

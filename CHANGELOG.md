@@ -2,9 +2,22 @@
 
 Le funzionalità principali del sito, in ordine cronologico inverso.
 
+## 2026-12-05 — 0.1.6 / R051226
+
+- Progetti e articoli del blog si aprono ora in pagine dedicate, ognuna con il proprio link da condividere e raggiungibile direttamente. Gli indirizzi degli articoli sono brevi.
+- Pagina progetto: logo al centro con nome e riferimenti, due schede «Info repo» e «Dettagli» (linguaggi, file, commit, release) in verticale.
+- Pagina articolo: cover in alto con testo largo quanto l'immagine, tag, autore e tempo di lettura.
+- Lettura più comoda: area più ampia sugli schermi grandi, tabelle e codice scorrevoli con bordi sfumati, ingressi in animazione più rapidi allo scroll.
+- Modale info ridisegnato con effetto vetro sfocato e icone più grandi; lo sfondo sfocato di modali e barre funziona ora anche nella versione pubblicata, in tutti i browser.
+- Mobile: testi piccoli più leggibili e rifiniture su navbar, card e modali.
+- La selezione del testo è disattivata, tranne nei campi di inserimento.
+- Più spazio nel Blog tra gli articoli e il fondo pagina.
+- I pulsanti «Torna ai progetti», «Torna al blog» e «Copia link» sono più grandi e interattivi, nella stessa posizione in progetti e articoli.
+
 ## 2026-11-06 — 0.1.5 / R061126
 
 - About vlT: le card delle tecnologie scorrono ora in carosello continuo, come le pillole delle card competenze della home (due righe in direzioni opposte per l'infrastruttura, una per lo sviluppo); si fermano al passaggio del mouse. Le card mantengono la forma di prima. Con il movimento ridotto restano ferme in griglia.
+- Mobile: la card competenze aperta non lascia più uno spazio vuoto sotto di sé, la pill del sito non si sovrappone più alle card progetto e la barra di navigazione è più compatta.
 - Lo sfondo con la rete animata della home compare ora in tutte le pagine (Progetti, Blog, About Me, About vlT), appena percettibile e sfocato.
 
 ## 2026-11-05 — 0.1.5 / R051126

@@ -11,6 +11,10 @@ import ProjectsView from './ProjectsView.jsx'
 import BlogView from './BlogView.jsx'
 import VltLogo from './VltLogo.jsx'
 import AboutModal from './AboutModal.jsx'
+import ProjectPage from './ProjectPage.jsx'
+import PostPage from './PostPage.jsx'
+import { useReveal } from '../lib/useReveal.js'
+import { useRoute, navigate, pathFor } from '../lib/router.js'
 import { SiGithub, SiReact, SiVite } from 'react-icons/si'
 import { FaLinkedinIn } from 'react-icons/fa'
 import { isIntroPlayed, prefersReducedMotion } from '../lib/intro.js'
@@ -23,29 +27,30 @@ const BLOG_URL     = import.meta.env.VITE_BLOG_URL
 
 const App = () => {
   const { t } = useText()
-  const [view, setView] = useState('home')
+  const { path, view, id } = useRoute()
   const [aboutOpen, setAboutOpen] = useState(false)
   const [landingReady, setLandingReady] = useState(() => isIntroPlayed() || prefersReducedMotion())
+  const footerRef = useReveal()
   const onHeroReady = useCallback(() => setLandingReady(true), [])
 
-  const nav = v => { setView(v); window.scrollTo({ top: 0, behavior: 'instant' }) }
+  const nav = v => navigate(pathFor(v))
 
   return (
     <DataProvider>
     <div className="container">
       <Navbar view={view} onNav={nav} onInfo={() => setAboutOpen(true)} hidden={view === 'home' && !landingReady} />
-      <main key={view} className={`view-content${view === 'home' ? ' view-content--home' : ''}`}>
+      <main key={path} className={`view-content${view === 'home' ? ' view-content--home' : ''}`}>
         {view === 'home'     && <><NetBackdrop /><Hero onReady={onHeroReady} />{landingReady && <Landing />}</>}
         {view === 'about'    && <><NetBackdrop faint /><AboutMe onNav={nav} /></>}
         {view === 'vlt'      && <><NetBackdrop faint /><VltView onNav={nav} /></>}
-        {view === 'projects' && <><NetBackdrop faint /><ProjectsView /></>}
-        {view === 'blog'     && <><NetBackdrop faint /><BlogView /></>}
+        {view === 'projects' && <><NetBackdrop faint />{id ? <ProjectPage name={id} /> : <ProjectsView />}</>}
+        {view === 'blog'     && <><NetBackdrop faint />{id ? <PostPage slug={id} /> : <BlogView />}</>}
       </main>
 
-      <footer className="ftr">
+      <footer className="ftr" ref={footerRef}>
         <div className="ftr-body">
 
-          <div className="ftr-brand">
+          <div className="ftr-brand" data-reveal>
             <button className="ftr-logo-btn" onClick={() => setAboutOpen(true)} aria-label={t('footer.about')}>
               <VltLogo size="1.6rem" />
             </button>
@@ -62,14 +67,14 @@ const App = () => {
             </div>
           </div>
 
-          <nav className="ftr-nav">
+          <nav className="ftr-nav" data-reveal style={{ '--i': 1 }}>
             <span className="ftr-col-title">{t('footer.sections')}</span>
             {[['home','nav.home'],['about','nav.about'],['vlt','nav.vlt'],['projects','nav.projects'],['blog','nav.blog']].map(([v,k]) => (
               <button key={v} className="ftr-nav-link" onClick={() => nav(v)}>{t(k)}</button>
             ))}
           </nav>
 
-          <div className="ftr-links">
+          <div className="ftr-links" data-reveal style={{ '--i': 2 }}>
             <span className="ftr-col-title">{t('footer.links')}</span>
             <a className="ftr-ext-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a className="ftr-ext-link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -78,7 +83,7 @@ const App = () => {
 
         </div>
 
-        <div className="ftr-bottom">
+        <div className="ftr-bottom" data-reveal data-reveal-follow=".ftr-links" style={{ '--i': 3 }}>
           <span className="ftr-copy">© 2026 Lorenzo Veronesi · vlT</span>
           <button className="ftr-stack" onClick={() => setAboutOpen(true)}>
             Built with <SiReact className="ftr-stack-icon" /> React &amp; <SiVite className="ftr-stack-icon" /> Vite

@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import '../css/projects.css'
-import RepoModal from './RepoModal.jsx'
+import { openProject } from '../lib/router.js'
 import { HiMagnifyingGlass, HiXMark } from 'react-icons/hi2'
 import { SiGithub, SiGo, SiJavascript, SiTypescript, SiPython, SiGnubash, SiCss, SiHtml5, SiVuedotjs, SiRust, SiCplusplus } from 'react-icons/si'
 import { TbBrandPowershell } from 'react-icons/tb'
@@ -53,7 +53,6 @@ const LangIcon = ({ lang, cls }) => {
 const ProjectsView = () => {
   const { t, repoDesc } = useText()
   const { repos, repoImages, reposLoading: loading, reposError: error } = useData()
-  const [activeRepo,    setActiveRepo]    = useState(null)
   const [langFilter,    setLangFilter]    = useState('all')
   const [query,         setQuery]         = useState('')
 
@@ -87,7 +86,7 @@ const ProjectsView = () => {
   return (
     <div className="projects" ref={rootRef}>
 
-      <section className="projects-intro">
+      <section className="projects-intro" data-reveal>
         <span className="section-eyebrow">{t('projects.eyebrow')}</span>
         <h2 className="projects-title">{t('projects.title')}</h2>
         <p className="projects-sub">
@@ -97,7 +96,7 @@ const ProjectsView = () => {
 
       {!loading && !error && (
         <>
-          <div className="view-filter-bar">
+          <div className="view-filter-bar" data-reveal style={{ '--i': 1 }}>
             <div className="view-search-wrap">
               <HiMagnifyingGlass className="view-search-icon" />
               <input
@@ -119,7 +118,7 @@ const ProjectsView = () => {
           </div>
 
           {languages.length > 2 && (
-            <div className="projects-filter">
+            <div className="projects-filter" data-reveal style={{ '--i': 2 }}>
               {languages.map(lang => (
                 <button
                   key={lang}
@@ -141,7 +140,7 @@ const ProjectsView = () => {
             <RepoShowCard
               repo={heroRepo}
               image={repoImages[heroRepo.name]}
-              onOpen={setActiveRepo}
+              onOpen={openProject}
               accent={langAccent(heroRepo.language, heroRepo.name)}
               lazy
             />
@@ -157,7 +156,7 @@ const ProjectsView = () => {
                 key={repo.id}
                 repo={repo}
                 image={repoImages[repo.name]}
-                onOpen={setActiveRepo}
+                onOpen={openProject}
                 dd={`${(i % 2) * 0.12}s`}
                 accent={langAccent(repo.language, repo.name)}
                 lazy
@@ -174,7 +173,7 @@ const ProjectsView = () => {
 
       {!loading && error && <p className="projects-error">{t(error)}</p>}
 
-      <section className="projects-cta">
+      <section className="projects-cta" data-reveal>
         <p className="projects-cta-text">{t('projects.cta')}</p>
         <a className="projects-cta-link"
           href={`https://github.com/${GITHUB_USER}`}
@@ -182,8 +181,6 @@ const ProjectsView = () => {
           <SiGithub /> github.com/{GITHUB_USER} →
         </a>
       </section>
-
-      {activeRepo    && <RepoModal     repo={activeRepo}    image={repoImages[activeRepo.name]} onClose={() => setActiveRepo(null)} />}
 
     </div>
   )

@@ -6,14 +6,21 @@
   position: fixed;
   inset: 0;
   z-index: 600;
-  background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  animation: amoIn 0.22s ease both;
+  animation: amoIn 0.22s ease backwards;
+}
+
+.amo-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 @keyframes amoIn {
@@ -22,7 +29,9 @@
 }
 
 .amo-card {
-  background: var(--bg-elevated-2);
+  background: color-mix(in srgb, var(--bg-elevated-2) 66%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
   border: 1px solid var(--border);
   border-radius: 12px;
   width: 100%;
@@ -31,9 +40,15 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  animation: amoCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: amoCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) var(--bg-elevated-2);
+}
+
+html[data-theme='dark'] .amo-card {
+  background: color-mix(in srgb, var(--bg-elevated-2) 48%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8) brightness(1.7);
+  backdrop-filter: blur(24px) saturate(1.8) brightness(1.7);
 }
 
 @keyframes amoCardIn {
@@ -49,21 +64,21 @@
   gap: 1rem;
   padding: 1.6rem 1.75rem 1.25rem;
   border-bottom: 1px solid var(--border);
-  background: var(--bg-elevated);
+  background: color-mix(in srgb, var(--bg-elevated) 40%, transparent);
   border-radius: 12px 12px 0 0;
 }
 
 .amo-header-left {
   display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
+  align-items: center;
+  gap: 1rem;
 }
 
 .amo-header-icon {
-  font-size: 1.3rem;
+  font-size: 2.75rem;
+  stroke-width: 1.5;
   color: var(--accent);
   flex-shrink: 0;
-  margin-top: 0.15rem;
 }
 
 .amo-eyebrow {
@@ -100,9 +115,9 @@
   border: 1px solid var(--border);
   border-radius: 4px;
   color: var(--text-dim);
-  font-size: 1.1rem;
-  width: 2rem;
-  height: 2rem;
+  font-size: 1.35rem;
+  width: 2.4rem;
+  height: 2.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -184,7 +199,7 @@
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.65rem 0.75rem;
-  background: var(--bg-elevated);
+  background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
   border: 1px solid var(--border);
   border-radius: 6px;
 }
@@ -235,7 +250,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: 0.63rem;
   padding: 0.22rem 0.55rem;
-  background: var(--bg-elevated);
+  background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
   border: 1px solid var(--border);
   border-radius: 20px;
 }

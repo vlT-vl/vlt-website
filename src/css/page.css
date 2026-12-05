@@ -1,0 +1,424 @@
+/* page.css                                                                   */
+/*****************************************************************************/
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  --pad: max(1.5rem, calc((100vw - 1760px) / 2));
+  --gh-bg: var(--bg-elevated);
+  --gh-bg-elevated: var(--bg-elevated);
+  --gh-border: var(--border);
+  --gh-border-muted: var(--border);
+  --gh-text: var(--text);
+  --gh-text-muted: var(--text-muted);
+  --gh-text-dim: var(--text-dim);
+}
+
+.page-intro {
+  padding: 1.5rem var(--pad) 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-intro-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+
+.page-top {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 0;
+}
+
+.page-top .page-back { margin: 0; }
+
+.page-top + .page-intro { padding-top: 0.75rem; }
+
+.page-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.page-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.72rem, 1.3vw, 0.82rem);
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.9;
+  max-width: 640px;
+}
+
+.page-meta,
+.page-tags,
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.page-meta { gap: 0.4rem 1.1rem; }
+
+.page-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.page-tag {
+  font-family: 'Montserrat', sans-serif;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text-muted);
+}
+
+.page-tag {
+  font-size: 0.6rem;
+  padding: 0.2rem 0.65rem;
+}
+
+.page-actions { margin-top: 0.5rem; gap: 0.6rem; }
+
+.page-back,
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.5rem;
+  padding: 0.6rem 1.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.page-back svg,
+.page-btn svg {
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-back:focus-visible,
+.page-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.page-back:active,
+.page-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .page-back:hover,
+  .page-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px -8px var(--accent);
+  }
+
+  .page-back:hover svg { transform: translateX(-4px); }
+  .page-btn:hover svg { transform: scale(1.18); }
+}
+
+@media (pointer: coarse) {
+  .page-back,
+  .page-btn { min-height: 2.75rem; }
+}
+
+.page-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 100%;
+}
+
+.page-heading-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.page-logo {
+  width: auto;
+  height: auto;
+  min-height: 4.5rem;
+  max-height: 5rem;
+  max-width: min(100%, 16rem);
+  object-fit: contain;
+}
+
+.page-logo-fallback {
+  font-size: 4rem;
+  color: var(--text-dim);
+}
+
+.page-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 0 1rem;
+}
+
+.page-tab {
+  padding: 0.35rem 0.9rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+@media (pointer: coarse) {
+  .page-tab { position: relative; }
+  .page-tab::before { content: ''; position: absolute; inset: -0.45rem -0.3rem; }
+}
+
+.page-tab:hover { color: var(--text); }
+
+.page-tab--active,
+.page-tab--active:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.page-body {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 2rem clamp(1.25rem, 3vw, 2rem) 3rem;
+  min-height: 50vh;
+}
+
+.page-main { min-width: 0; }
+
+.page-main .rmo-readme { overflow: clip visible; }
+
+.page-main .rmo-readme table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.page-main .rmo-readme th,
+.page-main .rmo-readme td {
+  word-break: normal;
+  overflow-wrap: normal;
+  vertical-align: top;
+}
+
+.page-main .rmo-readme td code,
+.page-main .rmo-readme th code { white-space: nowrap; }
+
+.page-main .rmo-readme pre,
+.page-main .rmo-readme table { scrollbar-width: none; }
+
+.page-main .rmo-readme pre::-webkit-scrollbar,
+.page-main .rmo-readme table::-webkit-scrollbar { display: none; }
+
+.page-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.page-details > * { min-width: 0; }
+
+.page-details .rmo-section-title { font-size: 0.72rem; }
+
+.page-details .rmo-lang-bar { height: 0.6rem; }
+
+.page-details .rmo-lang-legend { font-size: 0.8rem; }
+
+.page-details .rmo-files {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-details .rmo-file-row {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+}
+
+.page-details .rmo-file-name {
+  min-width: 0;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.page-details .rmo-commit-row { padding: 0.85rem 1rem; }
+
+.page-details .rmo-commit-content { min-width: 0; }
+
+.page-details .rmo-commit-msg {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.page-details .rmo-commit-meta {
+  flex-wrap: wrap;
+  font-size: 0.7rem;
+}
+
+.page-details .rmo-commit-author,
+.page-details .rmo-commit-dot,
+.page-details .rmo-commit-time,
+.page-details .rmo-commit-sha { font-size: 0.7rem; }
+
+.page-main[hidden],
+.page-details[hidden] { display: none; }
+
+.page-empty {
+  padding: 2rem var(--pad) 6rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.post {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  min-width: 0;
+}
+
+.post-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.post-top .page-back { margin: 0; }
+
+.post-header .page-meta,
+.post-header .page-tags { justify-content: flex-start; }
+
+.post-cover {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--text) 35%, transparent);
+}
+
+.post-column {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.post-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.post-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.post-author img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post .bpm-content,
+.post .bpm-brief {
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.post .bpm-content h2 {
+  font-size: 1.45rem;
+  border-bottom: none;
+}
+
+.post .bpm-content h3 { font-size: 1.2rem; }
+
+.page .rmo-readme .anchor { display: none; }
+
+html[data-theme='dark'] .page .rmo-readme img[src$="#gh-light-mode-only"],
+html[data-theme='light'] .page .rmo-readme img[src$="#gh-dark-mode-only"] { display: none; }
+
+.page-empty { animation: pageIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (max-width: 900px) {
+  .post-cover { border-radius: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-empty { animation: none; }
+}

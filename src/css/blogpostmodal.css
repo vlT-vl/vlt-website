@@ -9,8 +9,8 @@
   inset: 0;
   z-index: 500;
   background: rgba(0, 0, 0, 0.82);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -177,8 +177,8 @@
   background: rgba(0, 0, 0, 0.45);
   border-color: rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .bpm-close--hero:hover {

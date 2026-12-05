@@ -13,6 +13,10 @@
   animation-name: rvTrack;
 }
 
+.rv-armed.is-in[data-reveal='soon'] {
+  animation-duration: 0.45s;
+}
+
 @keyframes rvIn {
   from { opacity: 0; transform: translateY(34px) scale(0.94); filter: blur(5px); }
 }

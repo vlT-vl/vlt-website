@@ -1,8 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import '../css/landing.css'
 import landingLogo from '../res/landinglogo.webp'
-import RepoModal from './RepoModal.jsx'
-import BlogPostModal from './BlogPostModal.jsx'
+import { openProject, openPost } from '../lib/router.js'
 import { useData } from '../context/DataContext.jsx'
 import { useText } from '../lib/uiText.js'
 import DashShowcase from './DashShowcase.jsx'
@@ -212,14 +211,38 @@ const Landing = () => {
   const fills = useRef([])
   const tracks = useRef([])
   const reduced = useRef(prefersReducedMotion())
-  const [activeRepo,  setActiveRepo]  = useState(null)
-  const [activePost,  setActivePost]  = useState(null)
-  const { repoImages, fetchPosts } = useData()
+  const { fetchPosts } = useData()
 
   const active = focus && focus.phase !== 'out' ? focus.i : -1
   const idle = focus === null
 
   useEffect(() => { fetchPosts() }, [fetchPosts])
+
+  useEffect(() => {
+    const stage = stageRef.current
+    const grid = stage?.querySelector('.what-grid')
+    if (!stage || !grid || !window.matchMedia) return undefined
+    const mq = window.matchMedia('(max-width: 900px)')
+    const sync = () => {
+      if (!mq.matches) {
+        stage.style.removeProperty('--grid-h')
+        stage.style.removeProperty('--focus-h')
+        return
+      }
+      stage.style.setProperty('--grid-h', `${grid.scrollHeight}px`)
+      const x = xRefs.current[focusRef.current?.i]
+      if (x) stage.style.setProperty('--focus-h', `${x.offsetHeight + 24}px`)
+      else stage.style.removeProperty('--focus-h')
+    }
+    sync()
+    const ro = new ResizeObserver(sync)
+    ro.observe(grid)
+    mq.addEventListener('change', sync)
+    return () => {
+      ro.disconnect()
+      mq.removeEventListener('change', sync)
+    }
+  }, [focus?.i, focus?.n])
 
   const put = f => {
     focusRef.current = f
@@ -657,15 +680,9 @@ const Landing = () => {
         ))}
       </div>
 
-      <DashShowcase onRepo={setActiveRepo} onPost={setActivePost} />
+      <DashShowcase onRepo={openProject} onPost={openPost} />
 
-      {activeRepo && (
-        <RepoModal repo={activeRepo} image={repoImages[activeRepo.name]} onClose={() => setActiveRepo(null)} />
-      )}
 
-      {activePost && (
-        <BlogPostModal post={activePost} onClose={() => setActivePost(null)} />
-      )}
 
     </div>
   )

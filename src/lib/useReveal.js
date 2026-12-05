@@ -24,9 +24,9 @@ export const useReveal = (dep = 0, intro = 0) => {
       if (!key) return
       groups.set(key, [...(groups.get(key) ?? []), n])
     })
-    const io = new IntersectionObserver(
-      entries => entries.forEach(e => {
-        if (!e.isIntersecting) return
+    const observe = (soon, options) => new IntersectionObserver(
+      (entries, io) => entries.forEach(e => {
+        if (!e.isIntersecting || (!soon && e.intersectionRatio < 0.15 && e.intersectionRect.height < 200)) return
         const elapsed = (performance.now() - born.current) / 1000
         ;(groups.get(e.target) ?? []).forEach(n => {
           n.style.setProperty('--rv-wait', `${Math.max(0, intro - elapsed).toFixed(2)}s`)
@@ -34,10 +34,15 @@ export const useReveal = (dep = 0, intro = 0) => {
         })
         io.unobserve(e.target)
       }),
-      { threshold: 0.15, rootMargin: '0px 0px -6% 0px' },
+      options,
     )
-    groups.forEach((list, key) => io.observe(key))
-    return () => io.disconnect()
+    const late = observe(false, { threshold: [0, 0.05, 0.1, 0.15], rootMargin: '0px 0px -6% 0px' })
+    const soon = observe(true, { threshold: 0, rootMargin: '0px 0px 120px 0px' })
+    groups.forEach((list, key) => (key.dataset.reveal === 'soon' ? soon : late).observe(key))
+    return () => {
+      late.disconnect()
+      soon.disconnect()
+    }
   }, [dep, intro])
 
   return ref

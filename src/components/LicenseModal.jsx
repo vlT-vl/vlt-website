@@ -62,7 +62,7 @@ const LicenseModal = ({ repo, onClose }) => {
               {t('license.empty')}
             </p>
           )}
-          {!loading && text && <pre className="lmo-text">{text}</pre>}
+          {!loading && text && <pre className="lmo-text">{text.replace(/([─━═=_-])\1{23,}/g, (_, c) => c.repeat(24))}</pre>}
         </div>
 
       </div>

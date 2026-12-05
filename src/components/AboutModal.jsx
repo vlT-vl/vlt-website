@@ -67,7 +67,7 @@ const AboutModal = ({ onClose }) => {
 
         <div className="amo-body">
           <div className="amo-logo-wrap">
-            <VltLogo size="2.3rem" staticExpanded />
+            <VltLogo size="2.8rem" staticExpanded />
             <span className="amo-web" aria-label="website">
               {[...'website'].map((ch, i) => (
                 <span className="amo-web-mask" key={i} aria-hidden="true">
