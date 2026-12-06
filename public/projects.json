@@ -20,7 +20,7 @@
         "url": null,
         "node_id": "MDc6TGljZW5zZTA="
       },
-      "pushed_at": "2026-12-06T17:46:50Z",
+      "pushed_at": "2026-12-06T17:52:53Z",
       "updated_at": "2026-11-12T10:09:40Z",
       "archived": false,
       "fork": false,
@@ -56,7 +56,7 @@
             "html_url": "https://github.com/vlT-vl/vlt-website/blob/sourcecode/.gitignore"
           },
           {
-            "sha": "ec5e5615f8091a852f4e0c326521e7f41bf606c0",
+            "sha": "463d8066fc2ed2367add322a08fdd71f0b6141f4",
             "name": "CHANGELOG.md",
             "type": "file",
             "html_url": "https://github.com/vlT-vl/vlt-website/blob/sourcecode/CHANGELOG.md"
@@ -86,7 +86,7 @@
             "html_url": "https://github.com/vlT-vl/vlt-website/blob/sourcecode/package.json"
           },
           {
-            "sha": "e792abcd9ec125c66ea73eb071f249d56c68e50c",
+            "sha": "2e3a050da1021a069c41d95bd2338fc3bdac5dc6",
             "name": "public",
             "type": "dir",
             "html_url": "https://github.com/vlT-vl/vlt-website/tree/sourcecode/public"
@@ -98,7 +98,7 @@
             "html_url": "https://github.com/vlT-vl/vlt-website/tree/sourcecode/scripts"
           },
           {
-            "sha": "4cf15f6cf905af77270bf4746f7ee2dfd997e02a",
+            "sha": "f39de899d2ea9a11ffd4ca0f0174a730f5c2ec87",
             "name": "src",
             "type": "dir",
             "html_url": "https://github.com/vlT-vl/vlt-website/tree/sourcecode/src"
@@ -112,87 +112,87 @@
         ],
         "commits": [
           {
-            "sha": "6c6a10e31491bfce79bea8751d862d20430f776c",
-            "html_url": "https://github.com/vlT-vl/vlt-website/commit/6c6a10e31491bfce79bea8751d862d20430f776c",
+            "sha": "826a5c3e15c09284390ca31e0600ed5a7e16db90",
+            "html_url": "https://github.com/vlT-vl/vlt-website/commit/826a5c3e15c09284390ca31e0600ed5a7e16db90",
             "commit": {
-              "message": "chore: aggiorna projects.json, posts.json e credly.json [skip ci]",
+              "message": "vlt-website 0.1.6 R051226",
               "author": {
-                "name": "github-actions[bot]",
-                "email": "github-actions[bot]@users.noreply.github.com",
-                "date": "2026-12-06T17:10:53Z"
+                "name": "Lorenzo Veronesi",
+                "email": "vlt.vltech@gmail.com",
+                "date": "2026-12-05T18:42:50Z"
               },
               "committer": {
                 "name": "Lorenzo Veronesi",
                 "email": "vlt.vltech@gmail.com",
-                "date": "2026-12-06T17:46:39Z"
+                "date": "2026-12-06T17:52:52Z"
               }
             }
           },
           {
-            "sha": "effb68b2a917de24e595e2d0b77a22af9e441bbf",
-            "html_url": "https://github.com/vlT-vl/vlt-website/commit/effb68b2a917de24e595e2d0b77a22af9e441bbf",
+            "sha": "d9966b6aa6c154147cc64cf88b2c5f33c51001ac",
+            "html_url": "https://github.com/vlT-vl/vlt-website/commit/d9966b6aa6c154147cc64cf88b2c5f33c51001ac",
             "commit": {
-              "message": "chore: aggiorna projects.json, posts.json e credly.json [skip ci]",
+              "message": "vlt-website 0.1.5 R061126",
               "author": {
-                "name": "github-actions[bot]",
-                "email": "github-actions[bot]@users.noreply.github.com",
-                "date": "2026-12-06T09:48:16Z"
+                "name": "Lorenzo Veronesi",
+                "email": "vlt.vltech@gmail.com",
+                "date": "2026-11-06T11:18:45Z"
               },
               "committer": {
                 "name": "Lorenzo Veronesi",
                 "email": "vlt.vltech@gmail.com",
-                "date": "2026-12-06T17:46:39Z"
+                "date": "2026-11-06T11:18:45Z"
               }
             }
           },
           {
-            "sha": "ce3c917286b0f7290736809734e9d9660a924403",
-            "html_url": "https://github.com/vlT-vl/vlt-website/commit/ce3c917286b0f7290736809734e9d9660a924403",
+            "sha": "fffd2309ba25fa678da4881952890f994d42b9e3",
+            "html_url": "https://github.com/vlT-vl/vlt-website/commit/fffd2309ba25fa678da4881952890f994d42b9e3",
             "commit": {
-              "message": "chore: aggiorna projects.json, posts.json e credly.json [skip ci]",
+              "message": "vlt-website 0.1.3 R070726",
               "author": {
-                "name": "github-actions[bot]",
-                "email": "github-actions[bot]@users.noreply.github.com",
-                "date": "2026-12-06T01:26:22Z"
+                "name": "Lorenzo Veronesi",
+                "email": "vlt.vltech@gmail.com",
+                "date": "2026-07-07T16:20:17Z"
               },
               "committer": {
                 "name": "Lorenzo Veronesi",
                 "email": "vlt.vltech@gmail.com",
-                "date": "2026-12-06T17:46:39Z"
+                "date": "2026-07-07T16:25:16Z"
               }
             }
           },
           {
-            "sha": "7121092818a20840f995b2c602d81d1476f273da",
-            "html_url": "https://github.com/vlT-vl/vlt-website/commit/7121092818a20840f995b2c602d81d1476f273da",
+            "sha": "63ca69976b35c694bbd8f7b7bcc1caf8cc6417eb",
+            "html_url": "https://github.com/vlT-vl/vlt-website/commit/63ca69976b35c694bbd8f7b7bcc1caf8cc6417eb",
             "commit": {
-              "message": "chore: aggiorna projects.json, posts.json e credly.json [skip ci]",
+              "message": "vlt-website 0.1.2 R290626",
               "author": {
-                "name": "github-actions[bot]",
-                "email": "github-actions[bot]@users.noreply.github.com",
-                "date": "2026-12-05T19:48:15Z"
+                "name": "Lorenzo Veronesi",
+                "email": "vlt.vltech@gmail.com",
+                "date": "2026-06-29T10:12:58Z"
               },
               "committer": {
                 "name": "Lorenzo Veronesi",
                 "email": "vlt.vltech@gmail.com",
-                "date": "2026-12-06T17:46:39Z"
+                "date": "2026-06-29T11:55:36Z"
               }
             }
           },
           {
-            "sha": "0a43d916a8ff4b2eaf83779aeebb86fcba50eb31",
-            "html_url": "https://github.com/vlT-vl/vlt-website/commit/0a43d916a8ff4b2eaf83779aeebb86fcba50eb31",
+            "sha": "5c71d93a74c34ab3388f632e934c27d75423a043",
+            "html_url": "https://github.com/vlT-vl/vlt-website/commit/5c71d93a74c34ab3388f632e934c27d75423a043",
             "commit": {
-              "message": "chore: aggiorna projects.json, posts.json e credly.json [skip ci]",
+              "message": "vlt-website 0.1.1 R260626",
               "author": {
-                "name": "github-actions[bot]",
-                "email": "github-actions[bot]@users.noreply.github.com",
-                "date": "2026-12-05T18:44:05Z"
+                "name": "Lorenzo Veronesi",
+                "email": "vlt.vltech@gmail.com",
+                "date": "2026-06-26T16:11:30Z"
               },
               "committer": {
                 "name": "Lorenzo Veronesi",
                 "email": "vlt.vltech@gmail.com",
-                "date": "2026-12-06T17:46:39Z"
+                "date": "2026-06-26T16:19:47Z"
               }
             }
           }
