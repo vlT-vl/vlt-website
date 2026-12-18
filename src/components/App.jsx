@@ -1,18 +1,11 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect, lazy, Suspense } from 'react'
 import '../css/app.css'
 import { DataProvider } from '../context/DataContext.jsx'
 import Navbar from './Navbar.jsx'
 import Hero from './Hero.jsx'
 import NetBackdrop from './NetBackdrop.jsx'
 import Landing from './Landing.jsx'
-import AboutMe from './AboutMe.jsx'
-import VltView from './VltView.jsx'
-import ProjectsView from './ProjectsView.jsx'
-import BlogView from './BlogView.jsx'
-import VltLogo from './VltLogo.jsx'
-import AboutModal from './AboutModal.jsx'
-import ProjectPage from './ProjectPage.jsx'
-import PostPage from './PostPage.jsx'
+import HoverLogo from './HoverLogo.jsx'
 import { useReveal } from '../lib/useReveal.js'
 import { useRoute, navigate, pathFor } from '../lib/router.js'
 import { SiGithub, SiReact, SiVite } from 'react-icons/si'
@@ -20,6 +13,25 @@ import { FaLinkedinIn } from 'react-icons/fa'
 import { isIntroPlayed, prefersReducedMotion } from '../lib/intro.js'
 import { useText } from '../lib/uiText.js'
 import pkg from '../../package.json'
+
+const loaders = {
+  AboutMe: () => import('./AboutMe.jsx'),
+  VltView: () => import('./VltView.jsx'),
+  ProjectsView: () => import('./ProjectsView.jsx'),
+  OnlineView: () => import('./OnlineView.jsx'),
+  BlogView: () => import('./BlogView.jsx'),
+  ProjectPage: () => import('./ProjectPage.jsx'),
+  PostPage: () => import('./PostPage.jsx'),
+  AboutModal: () => import('./AboutModal.jsx'),
+}
+const AboutMe = lazy(loaders.AboutMe)
+const VltView = lazy(loaders.VltView)
+const ProjectsView = lazy(loaders.ProjectsView)
+const OnlineView = lazy(loaders.OnlineView)
+const BlogView = lazy(loaders.BlogView)
+const ProjectPage = lazy(loaders.ProjectPage)
+const PostPage = lazy(loaders.PostPage)
+const AboutModal = lazy(loaders.AboutModal)
 
 const GITHUB_URL   = `https://github.com/${import.meta.env.VITE_GITHUB_USER}`
 const LINKEDIN_URL = 'https://it.linkedin.com/in/lorenzo-veronesi-8988ab18a'
@@ -35,25 +47,37 @@ const App = () => {
 
   const nav = v => navigate(pathFor(v))
 
+  useEffect(() => {
+    if (!landingReady) return undefined
+    const warm = () => Object.values(loaders).forEach(load => load())
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(warm, { timeout: 4000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = setTimeout(warm, 2500)
+    return () => clearTimeout(id)
+  }, [landingReady])
+
   return (
     <DataProvider>
     <div className="container">
       <Navbar view={view} onNav={nav} onInfo={() => setAboutOpen(true)} hidden={view === 'home' && !landingReady} />
+      <Suspense fallback={null}>
       <main key={path} className={`view-content${view === 'home' ? ' view-content--home' : ''}`}>
         {view === 'home'     && <><NetBackdrop /><Hero onReady={onHeroReady} />{landingReady && <Landing />}</>}
         {view === 'about'    && <><NetBackdrop faint /><AboutMe onNav={nav} /></>}
         {view === 'vlt'      && <><NetBackdrop faint /><VltView onNav={nav} /></>}
         {view === 'projects' && <><NetBackdrop faint />{id ? <ProjectPage name={id} /> : <ProjectsView />}</>}
+        {view === 'online'   && <><NetBackdrop faint /><OnlineView /></>}
         {view === 'blog'     && <><NetBackdrop faint />{id ? <PostPage slug={id} /> : <BlogView />}</>}
       </main>
+      </Suspense>
 
       <footer className="ftr" ref={footerRef}>
         <div className="ftr-body">
 
           <div className="ftr-brand" data-reveal>
-            <button className="ftr-logo-btn" onClick={() => setAboutOpen(true)} aria-label={t('footer.about')}>
-              <VltLogo size="1.6rem" />
-            </button>
+            <HoverLogo className="ftr-logo-btn" size="1.6rem" onClick={() => setAboutOpen(true)} label={t('footer.about')} />
             <p className="ftr-name">Lorenzo Veronesi</p>
             <p className="ftr-role">Virtualization Solution Architect</p>
             <p className="ftr-location">{t('footer.location')}</p>
@@ -69,7 +93,7 @@ const App = () => {
 
           <nav className="ftr-nav" data-reveal style={{ '--i': 1 }}>
             <span className="ftr-col-title">{t('footer.sections')}</span>
-            {[['home','nav.home'],['about','nav.about'],['vlt','nav.vlt'],['projects','nav.projects'],['blog','nav.blog']].map(([v,k]) => (
+            {[['home','nav.home'],['about','nav.about'],['vlt','nav.vlt'],['projects','nav.projects'],['online','nav.online'],['blog','nav.blog']].map(([v,k]) => (
               <button key={v} className="ftr-nav-link" onClick={() => nav(v)}>{t(k)}</button>
             ))}
           </nav>
@@ -94,7 +118,7 @@ const App = () => {
         </div>
       </footer>
 
-      {aboutOpen && <AboutModal onClose={() => setAboutOpen(false)} />}
+      {aboutOpen && <Suspense fallback={null}><AboutModal onClose={() => setAboutOpen(false)} /></Suspense>}
     </div>
     </DataProvider>
   )

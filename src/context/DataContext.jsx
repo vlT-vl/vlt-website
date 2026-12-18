@@ -28,13 +28,13 @@ const cacheSet = (key, data) => {
 // Prod: stesso file, servito same-origin da GitHub Pages.
 // Nessun fetch esterno, nessun WAF, nessun Playwright.
 const loadPostsJson = async () => {
-  const res = await fetch(`${import.meta.env.BASE_URL}posts.json`, { cache: 'no-store' })
+  const res = await fetch(`${import.meta.env.BASE_URL}posts.json`, { cache: 'no-cache' })
   if (!res.ok) throw new Error(`posts.json HTTP ${res.status}`)
   return res.json()
 }
 
 const loadCredlyJson = async () => {
-  const res = await fetch(`${import.meta.env.BASE_URL}credly.json`, { cache: 'no-store' })
+  const res = await fetch(`${import.meta.env.BASE_URL}credly.json`, { cache: 'no-cache' })
   if (!res.ok) throw new Error(`credly.json HTTP ${res.status}`)
   const payload = await res.json()
   if (!Array.isArray(payload.badges)) throw new Error('credly.json non valido')
@@ -66,7 +66,7 @@ const normalizeStaticRepo = repo => ({
 })
 
 const fetchStaticRepos = async () => {
-  const res = await fetch(`${import.meta.env.BASE_URL}projects.json`, { cache: 'no-store' })
+  const res = await fetch(`${import.meta.env.BASE_URL}projects.json`, { cache: 'no-cache' })
   if (!res.ok) throw new Error(`projects.json HTTP ${res.status}`)
   const payload = await res.json()
   const list = Array.isArray(payload) ? payload : payload.repos

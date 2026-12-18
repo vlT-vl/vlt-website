@@ -120,7 +120,7 @@ const VltView = ({ onNav }) => {
     {/* ── Brand section ── */}
     <section className="vlt-brand">
       <div className="vlt-brand-logo-wrap">
-        <VltLogo size="3.6rem" staticExpanded centered />
+        <VltLogo size="2.6rem" staticExpanded centered />
       </div>
 
       <p className="vlt-brand-slogan">{t('vlt.slogan')}</p>

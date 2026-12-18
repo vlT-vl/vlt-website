@@ -12,13 +12,13 @@ export const PIECES = [
   },
 ]
 
-const VltCube = () => {
+const VltCube = ({ scripted }) => {
   const gradId = `vlt-grad-${useId().replace(/:/g, '')}`
   return (
     <svg
       className="vlt-cube"
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 364 311"
+      viewBox={scripted ? "-20 -20 404 351" : "0 0 364 311"}
       role="img"
       aria-label="vlT"
     >
@@ -32,15 +32,15 @@ const VltCube = () => {
       {PIECES.map(({ id, d }) => (
         <g className={`vlt-piece vlt-piece-${id}`} key={id}>
           <path className="vlt-fill" fill={`url(#${gradId})`} d={d} />
-          <path className="vlt-line" pathLength="1" fill="none" stroke={`url(#${gradId})`} d={d} />
-          <path className="vlt-run" pathLength="1" fill="none" d={d} />
+          <path className="vlt-line" pathLength={scripted ? undefined : 1} fill="none" stroke={`url(#${gradId})`} d={scripted ? undefined : d} />
+          <path className="vlt-run" pathLength={scripted ? undefined : 1} fill="none" d={d} />
         </g>
       ))}
     </svg>
   )
 }
 
-const VltLogo = ({ size = '1.75rem', staticExpanded = false, centered = false }) => {
+export const VltLogo = ({ size = '1.75rem', staticExpanded = true, centered = false, scripted = false }) => {
   const centerRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -68,11 +68,15 @@ const VltLogo = ({ size = '1.75rem', staticExpanded = false, centered = false })
 
   const logo = (
     <div
-      className={`vlt-logo${staticExpanded ? ' vlt-logo--static' : ''}`}
+      className={`vlt-logo${staticExpanded ? ' vlt-logo--static' : ''}${scripted ? ' vlt-logo--scripted' : ''}`}
       style={{ '--cube-w': size }}
     >
-      <VltCube />
-      <span className="vlt-text">vlT</span>
+      <VltCube scripted={scripted} />
+      <span className="vlt-text" aria-label="vlT">
+        {['v', 'l', 'T'].map((c, i) => (
+          <span className="vlt-char" aria-hidden="true" style={{ '--i': i }} key={i}>{c}</span>
+        ))}
+      </span>
     </div>
   )
 

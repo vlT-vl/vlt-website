@@ -1,0 +1,244 @@
+/* online.css                                                                 */
+/*****************************************************************************/
+
+.online-wrap {
+  --pad: max(1.5rem, calc((100vw - 1760px) / 2));
+  align-self: stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--pad) clamp(2.5rem, 6vw, 5rem);
+}
+
+.online-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+@media (min-width: 760px) {
+  .online-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.online-card {
+  --soft-fill: var(--text);
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  color: inherit;
+  text-decoration: none;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.online-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--card-accent) 20%, transparent), transparent 62%);
+  transition: opacity 0.3s;
+}
+
+.online-card:hover,
+.online-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--card-accent) 55%, var(--border));
+  box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--card-accent) 60%, transparent);
+}
+
+.online-card:hover::after,
+.online-card:focus-visible::after { opacity: 1; }
+
+.online-card:focus-visible {
+  outline: 2px solid var(--card-accent);
+  outline-offset: 3px;
+}
+
+.online-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: clamp(11rem, 24vw, 18rem);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(closest-side at 50% 50%, color-mix(in srgb, var(--card-accent) 14%, transparent), transparent 80%),
+    var(--bg);
+}
+
+.online-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.online-card:hover .online-logo { transform: scale(1.05); }
+
+.online-logo .nxget-logo--stacked {
+  --nx-icon-h: clamp(3.6rem, 9vw, 5.6rem);
+  --nx-word-h: clamp(1.1rem, 2.6vw, 1.6rem);
+}
+
+.online-pmx {
+  display: block;
+  height: 15rem;
+  max-height: 92%;
+  width: auto;
+  aspect-ratio: 1;
+}
+
+.online-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+}
+
+.online-kind {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--card-accent);
+}
+
+.online-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.online-desc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.76rem, 1.3vw, 0.88rem);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.online-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.online-arrow {
+  font-size: 1.1rem;
+  color: var(--card-accent);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.online-card:hover .online-arrow { transform: translate(3px, -3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .online-card,
+  .online-logo,
+  .online-arrow { transition: none; }
+  .online-card:hover { transform: none; }
+}
+
+.online .online-card.rv-armed.is-in {
+  --d: calc(var(--rv-wait, 0s) + var(--i, 1) * 0.18s);
+  animation: onlineCardIn 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d) backwards;
+}
+
+.online-stage::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+  transform-origin: left center;
+}
+
+.online-card.is-in .online-stage::before {
+  animation: onlineLine 1.1s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--d) + 0.3s) backwards;
+}
+
+.online-card.is-in .online-stage {
+  animation: onlineGlow 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d) + 0.15s) backwards;
+}
+
+.online-card.is-in .online-body > * {
+  animation: onlineRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.online-card.is-in .online-kind { animation-name: onlineTrack; animation-delay: calc(var(--d) + 0.45s); }
+.online-card.is-in .online-name { animation-delay: calc(var(--d) + 0.55s); }
+.online-card.is-in .online-desc { animation-delay: calc(var(--d) + 0.68s); }
+.online-card.is-in .online-link { animation-delay: calc(var(--d) + 0.82s); }
+
+.online-card.is-in .online-arrow {
+  animation: onlineArrow 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d) + 1s) backwards;
+}
+
+@keyframes onlineCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(56px) scale(0.96);
+    clip-path: inset(0 0 100% 0 round 20px);
+  }
+  60% { clip-path: inset(0 0 0 0 round 20px); }
+  to { clip-path: inset(0 0 0 0 round 20px); }
+}
+
+@keyframes onlineLine {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes onlineGlow {
+  from { opacity: 0; transform: scale(1.12); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes onlineRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes onlineTrack {
+  from { opacity: 0; letter-spacing: 0.9em; }
+  to { opacity: 1; letter-spacing: 3px; }
+}
+
+@keyframes onlineArrow {
+  from { opacity: 0; transform: translate(-14px, 10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .online .online-card.rv-armed.is-in,
+  .online-card.is-in .online-stage,
+  .online-card.is-in .online-stage::before,
+  .online-card.is-in .online-body > *,
+  .online-card.is-in .online-arrow { animation: none; }
+}

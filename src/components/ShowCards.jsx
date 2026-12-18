@@ -32,7 +32,7 @@ const RepoVisual = ({ repo, image, color }) => {
   return (
     <div className="ds-visual" style={{ '--lang-color': color }}>
       {image && !failed
-        ? <img className="ds-visual-img" src={image} alt="" loading="lazy" onError={() => setFailed(true)} />
+        ? <img className="ds-visual-img" src={image} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
         : <GoRepo className="ds-visual-mark" aria-hidden="true" />}
     </div>
   )
@@ -44,7 +44,7 @@ const PostVisual = ({ post, title }) => {
   return (
     <div className="ds-visual">
       {url && !failed
-        ? <img className="ds-visual-img ds-visual-img--cover" src={url} alt={title} loading="lazy" onError={() => setFailed(true)} />
+        ? <img className="ds-visual-img ds-visual-img--cover" src={url} alt={title} loading="lazy" decoding="async" onError={() => setFailed(true)} />
         : <TbArticle className="ds-visual-mark" aria-hidden="true" />}
     </div>
   )
@@ -53,7 +53,7 @@ const PostVisual = ({ post, title }) => {
 const Preview = ({ title, image, cover, Icon, color, cta }) => (
   <div className={`ds-preview ds-preview--side${cover ? ' ds-preview--cover' : ''}`} style={{ '--lang-color': color }} aria-hidden="true">
     {image
-      ? <img className="ds-preview-img" src={image} alt="" onError={e => { e.currentTarget.style.display = 'none' }} />
+      ? <img className="ds-preview-img" src={image} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.style.display = 'none' }} />
       : <Icon className="ds-preview-mark" />}
     <div className="ds-preview-cap">
       <span className="ds-preview-title">{title}</span>

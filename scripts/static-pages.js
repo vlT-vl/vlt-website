@@ -60,6 +60,7 @@ export default function staticPages() {
 
       write('about', { title: `About Me | vlT` })
       write('vlt', { title: `About vlT | vlT` })
+      write('online', { title: `Portals | vlT` })
       write('projects', { title: `Projects | vlT` })
       write('blog', { title: `Blog | vlT` })
 

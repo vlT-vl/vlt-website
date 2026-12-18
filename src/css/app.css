@@ -1,6 +1,5 @@
 /* app.css — layout radice + footer                                          */
 /*****************************************************************************/
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
 
 .container {
   display: flex;
@@ -50,6 +49,7 @@ main {
 }
 
 .ftr-logo-btn {
+  align-self: flex-start;
   background: none;
   border: none;
   padding: 0;

@@ -101,22 +101,7 @@ const build = () => {
       duration: 6 + (k % 3),
     }))
 
-  const marks = nodeData
-    .filter((_, i) => i % 6 === 2)
-    .map((n, k) => {
-      const r = 0.8 + rand() * 0.7
-      return {
-        x: n.x,
-        y: n.y,
-        k: (r * 3.2) / 364,
-        delay: 0.9 + reach(n) * 1.5 + rand() * 0.3,
-        breath: 5 + rand() * 4,
-        phase: rand() * 4,
-        flip: k % 2,
-      }
-    })
-
-  return { W, H, edges: edgeData, nodes: nodeData, pulses, dots, rings, marks }
+  return { W, H, edges: edgeData, nodes: nodeData, pulses, dots, rings }
 }
 
 export const NETWORK = build()

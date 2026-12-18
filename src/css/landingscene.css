@@ -1,0 +1,74 @@
+/* landingscene.css                                                          */
+/*****************************************************************************/
+
+.landing-scene {
+  --step: 0.22s;
+  --start: 0.5s;
+  position: absolute;
+  top: 10%;
+  right: 3%;
+  width: clamp(560px, 70vw, 980px);
+  aspect-ratio: 1600 / 840;
+  opacity: 0.3;
+  filter: grayscale(1);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+html[data-theme='light'] .landing-scene {
+  filter: grayscale(1) opacity(0.65);
+}
+
+.scene-part {
+  position: absolute;
+  display: block;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-delay: calc(var(--start) + var(--i) * var(--step));
+  animation-fill-mode: backwards;
+}
+
+.scene-desk { transform-origin: 50% 100%; animation-name: sceneDesk; }
+.scene-monitor-left { transform-origin: 50% 100%; animation-name: sceneMonitorLeft; }
+.scene-monitor-right { transform-origin: 50% 100%; animation-name: sceneMonitorRight; }
+.scene-person { transform-origin: 50% 100%; animation-name: scenePerson; }
+.scene-laptop { transform-origin: 50% 100%; animation-name: sceneLaptop; }
+.scene-objects { transform-origin: 50% 100%; animation-name: sceneObjects; }
+.scene-logo { animation-name: sceneLogo; animation-duration: 0.8s; }
+
+@keyframes sceneDesk {
+  from { opacity: 0; transform: scaleX(0.7); }
+}
+
+@keyframes sceneMonitorLeft {
+  from { opacity: 0; transform: translateY(8%) scaleY(0.9); }
+}
+
+@keyframes sceneMonitorRight {
+  from { opacity: 0; transform: translateY(10%) scaleY(0.9); }
+}
+
+@keyframes scenePerson {
+  from { opacity: 0; transform: translateY(14%); }
+}
+
+@keyframes sceneLaptop {
+  from { opacity: 0; transform: perspective(600px) rotateX(-70deg); }
+}
+
+@keyframes sceneObjects {
+  from { opacity: 0; transform: translateY(12%); }
+}
+
+@keyframes sceneLogo {
+  from { opacity: 0; transform: translateY(18%) scale(0.6); }
+}
+
+@media (max-width: 700px) {
+  .landing-scene { right: -30%; width: 90vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-part { animation: none; }
+}

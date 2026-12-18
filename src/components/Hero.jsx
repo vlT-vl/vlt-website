@@ -1,156 +1,171 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import '../css/splash.css'
 import '../css/hero.css'
 import VltLogo from './VltLogo.jsx'
 import { isIntroPlayed, markIntroPlayed, prefersReducedMotion, whenFontsReady } from '../lib/intro.js'
+import { IN_SECONDS, OUT_SECONDS, PRESENT_DROP, PRESENT_SCALE, SETTLED_SCALE, SETTLED_DROP, INTRO_SCALE, playPhase } from '../lib/motion.js'
 import { useText } from '../lib/uiText.js'
-import { runNameMotion } from '../lib/nameMotion.js'
 
-const LOGO_SIZE = '2.8rem'
 const NAME = ['lorenzo', 'veronesi']
-const INITIAL_AT = 1.7
-const RISE_STEP = 0.12
-const EXPAND_AT = 2.3
-const EXPAND_STEP = 0.15
-const SLOGAN_AT = 3.1
-const MOVE_AT = 4.7
-const SUB_AT = MOVE_AT + 1.3
-const SUB_STEP = 0.1
-const EXIT_AT = SUB_AT + 1.4
-const READY_MS = MOVE_AT * 1000
-const UNLOCK_MS = (MOVE_AT + 1.4) * 1000
+const COLLAPSE_SECONDS = 1.3
+const HOLD_SECONDS = 1.4
+const AUTO_REPLAY_MS = 60000
+const GLINT_EVERY_MS = 6000
+const GLINT_MS = 2600
+const ROLE_LINE = 24.96
+const STACK_BASE = 184
+const STACK_TOP = 91
 const MAX_SCALE = 2.4
 const MAX_WIDTH_VW = 0.5
 const MAX_HEIGHT_VH = 0.36
-const CLICKABLE_MS = (EXIT_AT + 2.6) * 1000
-const GRAY_MS = 650
-const OUT_MS = 650
-const REPLAY_EXIT_AT = 4.2
-const REPLAY_INITIAL_AT = 0.45
-const REPLAY_EXPAND_AT = 1.05
-const REPLAY_SLOGAN_AT = 1.85
-const REPLAY_LABEL_AT = 0.1
-const REPLAY_SUB_AT = 3.2
-const REPLAY_BAR_AT = 3.4
-const REPLAY_MS = 8200
-const AUTO_REPLAY_MS = 60000
+
+const modalOpen = () => !!document.querySelector('.modal-overlay, .amo-overlay, .rmo-overlay, .bpm-overlay, .lmo-overlay')
 
 const Hero = ({ onReady }) => {
   const { t } = useText()
   const roles = t('hero.sub').split(' · ')
-  const [settled] = useState(() => isIntroPlayed() || prefersReducedMotion())
-  const [fontsReady, setFontsReady] = useState(() => isIntroPlayed() || prefersReducedMotion())
+  const reduced = useRef(prefersReducedMotion()).current
+  const first = useRef(!isIntroPlayed() && !reduced).current
+  const [ready, setReady] = useState(false)
+  const [phase, setPhase] = useState(reduced ? 'settled' : 'in')
+  const [intro, setIntro] = useState(first)
+  const [glint, setGlint] = useState(false)
   const sectionRef = useRef(null)
-  const stageRef = useRef(null)
-  const [clickable, setClickable] = useState(() => isIntroPlayed() || prefersReducedMotion())
-  const [entryReplay] = useState(() => isIntroPlayed() && !prefersReducedMotion())
-  const [phase, setPhase] = useState(entryReplay ? 'replay' : 'idle')
-  const [replayKey, setReplayKey] = useState(entryReplay ? 1 : 0)
-  const timers = useRef([])
+  const rootRef = useRef(null)
+  const zoomRef = useRef(null)
+  const hold = useRef(first ? COLLAPSE_SECONDS + HOLD_SECONDS : HOLD_SECONDS)
 
   useEffect(() => {
-    if (fontsReady) return undefined
     let alive = true
-    whenFontsReady().then(() => alive && setFontsReady(true))
+    whenFontsReady().then(() => alive && setReady(true))
     return () => { alive = false }
-  }, [fontsReady])
+  }, [])
 
   useLayoutEffect(() => {
-    const el = stageRef.current
-    if (!el || settled) return undefined
-
+    if (!ready) return undefined
     const section = sectionRef.current
-    const place = () => {
-      const navHeight = document.querySelector('.navbar')?.offsetHeight ?? 0
-      section.classList.add('is-measuring')
-      section.style.height = ''
-      const natural = section.offsetHeight
-      const r = el.getBoundingClientRect()
-      const s = Math.max(
-        1,
-        Math.min(
-          MAX_SCALE,
-          (window.innerWidth * MAX_WIDTH_VW) / r.width,
-          (window.innerHeight * MAX_HEIGHT_VH) / r.height,
-        ),
-      )
-      const full = Math.max(natural, window.innerHeight - navHeight)
-      section.style.height = `${full}px`
-      const r2 = el.getBoundingClientRect()
-      section.style.height = ''
-      section.classList.remove('is-measuring')
+    const root = rootRef.current
+
+    const measure = () => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+      const width = window.innerWidth
+      const nameFont = Math.min(Math.max(1.5 * rem, 0.04 * width), 2.2 * rem)
+      const uFinal = nameFont / 32
+      const nav = document.querySelector('.navbar')?.offsetHeight ?? 0
+      const full = Math.max(window.innerHeight - nav, 320)
+      const uNow = root.querySelector('.logo').offsetWidth / 80 || uFinal
+      const natural = [...root.querySelectorAll('.role')].reduce((sum, role) => sum + role.offsetWidth, 0) / uNow
+      const lineWidth = Math.min(640 * uFinal, width - 2 * rem)
+      const lines = Math.max(1, Math.ceil((natural * uFinal * 1.04) / lineWidth))
+      const groupWidth = (Math.max(root.querySelector('.name').offsetWidth, root.querySelector('.slogan').offsetWidth) / uNow) * uFinal
+      const groupHeight = (STACK_BASE + ROLE_LINE * lines) * uFinal
+      const scale = Math.max(1, Math.min(MAX_SCALE, (width * MAX_WIDTH_VW) / groupWidth, (window.innerHeight * MAX_HEIGHT_VH) / groupHeight))
+      const uBig = uFinal * scale
+      const pad = 1.75 * rem
+      const height = (STACK_BASE + ROLE_LINE * lines) * uFinal + 2 * pad
+      section.style.setProperty('--hu-final', `${uFinal}px`)
+      section.style.setProperty('--hu-big', `${uBig}px`)
+      section.style.setProperty('--hero-nat', `${height}px`)
       section.style.setProperty('--hero-full', `${full}px`)
-      section.style.setProperty('--hero-nat', `${natural}px`)
-      el.style.setProperty('--s', String(s))
-      el.style.setProperty('--dx', `${window.innerWidth / 2 - (r2.left + r2.width / 2)}px`)
-      el.style.setProperty('--dy', `${window.innerHeight / 2 - (r2.top + r2.height / 2)}px`)
+      section.style.setProperty('--hero-nav', `${nav}px`)
+      const hsFinal = pad + STACK_TOP * uFinal - height / 2
+      section.style.setProperty('--hs-final', `${hsFinal}px`)
+      return { uFinal, uBig, height, full, nav, hsFinal }
     }
 
-    place()
+    const shift = () => {
+      const logo = root.querySelector('.logo')
+      const text = root.querySelector('.vlt-text')
+      const u = logo.offsetWidth / 80
+      const spacing = parseFloat(getComputedStyle(text).letterSpacing) || 0
+      const reach = ((text.offsetLeft + text.offsetWidth - spacing - logo.offsetWidth) * PRESENT_SCALE) / u
+      root.style.setProperty('--pair-shift', `calc(${-reach / 2} * var(--u))`)
+    }
+
+    const m = measure()
+    shift()
+    let animations = []
+    if (first) {
+      const k = m.uFinal / m.uBig
+      const end = m.hsFinal + (m.nav / 2) * k
+      const timing = { duration: COLLAPSE_SECONDS * 1000, delay: IN_SECONDS * 1000, easing: 'cubic-bezier(0.45, 0, 0.15, 1)', fill: 'both' }
+      const height = section.animate({ height: [`${m.full}px`, `${m.height}px`] }, timing)
+      const zoom = zoomRef.current.animate({ transform: ['translateY(0px) scale(1)', `translateY(${end}px) scale(${k})`] }, timing)
+      animations = [height, zoom]
+      height.onfinish = () => {
+        flushSync(() => setIntro(false))
+        animations.forEach(animation => animation.cancel())
+      }
+    }
     let width = window.innerWidth
     const onResize = () => {
       if (window.innerWidth === width) return
       width = window.innerWidth
-      place()
+      measure()
     }
     window.addEventListener('resize', onResize)
-    const stop = fontsReady
-      ? setTimeout(() => window.removeEventListener('resize', onResize), UNLOCK_MS)
-      : null
     return () => {
-      clearTimeout(stop)
+      animations.forEach(animation => animation.cancel())
       window.removeEventListener('resize', onResize)
     }
-  }, [settled, fontsReady])
+  }, [ready])
 
   useLayoutEffect(() => {
-    if (settled) return undefined
+    if (!ready || reduced) return undefined
+    const name = { in: 'in', settled: 'settle', leave: 'leave' }[phase]
+    if (!name) return undefined
+    const animations = playPhase(rootRef.current, name)
+    return () => animations.forEach(animation => animation.cancel())
+  }, [ready, reduced, phase])
+
+  useEffect(() => {
+    if (!ready || reduced) return undefined
+    const next = {
+      in: ['present', IN_SECONDS],
+      present: ['settled', hold.current],
+      leave: ['in', OUT_SECONDS],
+    }[phase]
+    if (!next) return undefined
+    const timer = setTimeout(() => {
+      if (phase === 'present') hold.current = HOLD_SECONDS
+      setPhase(next[0])
+    }, next[1] * 1000)
+    return () => clearTimeout(timer)
+  }, [ready, reduced, phase])
+
+  useEffect(() => {
+    if (!ready) return undefined
+    if (!first) {
+      markIntroPlayed()
+      onReady?.()
+      return undefined
+    }
     const root = document.documentElement
     const setPaused = paused => {
       root.classList.toggle('hero-intro', paused)
       document.querySelectorAll('svg.net').forEach(svg => (paused ? svg.pauseAnimations() : svg.unpauseAnimations()))
     }
     setPaused(true)
-    const resume = fontsReady ? setTimeout(() => setPaused(false), UNLOCK_MS) : null
-    return () => {
-      clearTimeout(resume)
-      setPaused(false)
-    }
-  }, [settled, fontsReady])
-
-  useEffect(() => {
-    if (settled) return undefined
     window.scrollTo(0, 0)
     document.body.style.overflow = 'hidden'
-    if (!fontsReady) return () => { document.body.style.overflow = '' }
-    const unlock = setTimeout(() => { document.body.style.overflow = '' }, UNLOCK_MS)
-    const ready = setTimeout(() => {
-      markIntroPlayed()
-      onReady?.()
-    }, READY_MS)
+    const timers = [
+      setTimeout(() => { markIntroPlayed(); onReady?.() }, IN_SECONDS * 1000),
+      setTimeout(() => { document.body.style.overflow = ''; setPaused(false) }, (IN_SECONDS + COLLAPSE_SECONDS) * 1000),
+    ]
     return () => {
-      clearTimeout(unlock)
-      clearTimeout(ready)
+      timers.forEach(clearTimeout)
       document.body.style.overflow = ''
+      setPaused(false)
     }
-  }, [settled, fontsReady, onReady])
+  }, [ready])
+
+  const replay = useCallback(() => {
+    if (phase === 'settled' && !reduced) setPhase('leave')
+  }, [phase, reduced])
 
   useEffect(() => {
-    if (settled || !fontsReady) return undefined
-    const enable = setTimeout(() => setClickable(true), CLICKABLE_MS)
-    return () => clearTimeout(enable)
-  }, [settled, fontsReady])
-
-  useEffect(() => () => timers.current.forEach(clearTimeout), [])
-
-  useEffect(() => {
-    if (!entryReplay) return undefined
-    const id = setTimeout(() => setPhase('idle'), REPLAY_MS)
-    timers.current.push(id)
-    return () => clearTimeout(id)
-  }, [entryReplay])
-
-  useEffect(() => {
-    if (!clickable || phase !== 'idle' || prefersReducedMotion()) return undefined
+    if (phase !== 'settled' || reduced) return undefined
     let id
     const schedule = () => {
       id = setTimeout(() => {
@@ -162,114 +177,80 @@ const Hero = ({ onReady }) => {
     }
     schedule()
     return () => clearTimeout(id)
-  }, [clickable, phase])
+  }, [phase, reduced, replay])
 
-  const modalOpen = () => !!document.querySelector('.modal-overlay, .amo-overlay, .rmo-overlay, .bpm-overlay, .lmo-overlay')
+  useEffect(() => {
+    if (phase !== 'settled' || reduced) {
+      setGlint(false)
+      return undefined
+    }
+    const timer = setTimeout(() => setGlint(value => !value), glint ? GLINT_MS : GLINT_EVERY_MS)
+    return () => clearTimeout(timer)
+  }, [phase, reduced, glint])
 
-  const replay = () => {
-    if (!clickable || phase !== 'idle') return
-    setPhase('gray')
-    timers.current.push(setTimeout(() => setPhase('out'), GRAY_MS))
-    timers.current.push(setTimeout(() => {
-      setReplayKey(k => k + 1)
-      setPhase('replay')
-    }, GRAY_MS + OUT_MS))
-    timers.current.push(setTimeout(() => setPhase('idle'), GRAY_MS + OUT_MS + REPLAY_MS))
-  }
-
-  const nameMotion = useCallback(el => { if (el) runNameMotion(el, 'hero') }, [])
-
-  const initialAt = replayKey > 0 ? REPLAY_INITIAL_AT : INITIAL_AT
-  const expandAt = replayKey > 0 ? REPLAY_EXPAND_AT : EXPAND_AT
-  const nameState = `${phase === 'gray' || phase === 'out' ? ' is-gray' : ''}${phase === 'out' ? ' is-out' : ''}`
-
-  if (!fontsReady) return <section ref={sectionRef} className="hero is-waiting" aria-hidden="true" />
+  if (!ready) return <section ref={sectionRef} className="hero is-waiting" aria-hidden="true" />
 
   return (
     <section
       ref={sectionRef}
-      className={`hero${settled ? ' is-settled' : ''}${phase !== 'idle' ? ' is-replaying' : ''}${phase === 'replay' ? ' is-replay-run' : ''}${nameState}${replayKey > 0 ? (replayKey % 2 ? ' is-bar-a' : ' is-bar-b') : ''}`}
-      style={{ '--move-at': `${MOVE_AT}s`, '--slogan-at': `${SLOGAN_AT}s`, '--exit-at': `${EXIT_AT}s`, '--bar-at': `${REPLAY_BAR_AT}s` }}
+      className={`hero${first ? ' is-first' : ''}${intro ? ' is-intro' : ''}`}
+      style={{ '--move-at': `${IN_SECONDS}s` }}
+      aria-label={`${NAME.join(' ')} · ${t('hero.label')}`}
     >
-      <p
-        key={`label-${replayKey}`}
-        className={`hero-label rv${nameState}`}
-        style={{ '--d': `${replayKey > 0 ? REPLAY_LABEL_AT : MOVE_AT + 0.4}s` }}
+      <div ref={zoomRef} className="hero-zoom">
+      <div
+        ref={rootRef}
+        className="splash"
+        data-phase={phase}
+        data-ready="true"
+        style={{
+          '--present-scale': PRESENT_SCALE,
+          '--settled-scale': SETTLED_SCALE,
+          '--settled-drop': SETTLED_DROP,
+          '--intro-scale': INTRO_SCALE,
+          '--present-dy': `calc(${PRESENT_DROP} * var(--u))`,
+        }}
       >
-        {t('hero.label')}
-      </p>
-
-      <div ref={stageRef} className="hero-group">
-        <div
-          className={`hero-logo-wrap${clickable ? ' is-clickable' : ''}${phase === 'gray' || phase === 'out' ? ' is-gray' : ''}${phase === 'out' ? ' is-out' : ''}`}
-          style={{
-            '--cube-w': LOGO_SIZE,
-            '--lt-d': '0.2s',
-            '--lt-dur': '1.1s',
-            '--lt-text-d': '1.45s',
-            ...(replayKey > 0 ? { '--exit-at': `${REPLAY_EXIT_AT}s` } : {}),
-          }}
-          role={clickable ? 'button' : undefined}
-          tabIndex={clickable ? 0 : undefined}
-          aria-label={clickable ? t('hero.replay') : undefined}
-          onClick={replay}
-          onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && replay()}
-        >
-          <VltLogo key={replayKey} size={LOGO_SIZE} staticExpanded centered />
-        </div>
-
-        <h1
-          key={`name-${replayKey}`}
-          ref={nameMotion}
-          className={`hero-name${nameState}`}
-          aria-label="lorenzo veronesi"
-          data-expand-at={expandAt}
-          data-expand-step={EXPAND_STEP}
-          data-expand-dur={1.1}
-        >
-          {NAME.map((word, i) => (
-            <span className="hero-word" key={word} aria-hidden="true">
-              {i > 0 && <span className="hero-gap" />}
-              <span className="hero-mask">
-                <span className="hero-initial" style={{ '--d': `${initialAt + i * RISE_STEP}s` }}>
-                  {word[0]}
-                </span>
-              </span>
-              <span className="hero-rest">
-                <span>{word.slice(1)}</span>
-              </span>
-            </span>
-          ))}
-        </h1>
-
-        <p
-          key={`slogan-${replayKey}`}
-          className={`hero-slogan${nameState}`}
-          style={replayKey > 0 ? { '--slogan-at': `${REPLAY_SLOGAN_AT}s` } : undefined}
-          aria-label={t('hero.aria')}
-        >
-          <span className="hero-sg hero-sg-from" aria-hidden="true">{t('hero.from')}</span>
-          <span className="hero-sg hero-sg-a" aria-hidden="true">{t('hero.a')}</span>
-          <span className="hero-sg-link" aria-hidden="true">
-            <b className="hero-sg-to">{t('hero.to')}</b>
-          </span>
-          <span className="hero-sg hero-sg-b" aria-hidden="true">{t('hero.b')}</span>
-        </p>
-      </div>
-
-      <p key={`sub-${replayKey}`} className={`hero-sub${nameState}`} aria-label={t('hero.sub')}>
-        {roles.map((role, i) => (
-          <span
-            key={role}
-            className="hero-sub-item"
-            aria-hidden="true"
-            style={{ '--d': `${(replayKey > 0 ? REPLAY_SUB_AT : SUB_AT) + i * SUB_STEP}s` }}
+        <div className={glint ? 'composition is-glint' : 'composition'}>
+          <p className="label">{t('hero.label')}</p>
+          <div
+            className="logo"
+            role={phase === 'settled' ? 'button' : undefined}
+            tabIndex={phase === 'settled' ? 0 : undefined}
+            aria-label={phase === 'settled' ? t('hero.replay') : undefined}
+            onClick={replay}
+            onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && replay()}
           >
-            {role}
-            {i < roles.length - 1 && <span className="hero-sub-sep">·</span>}
-          </span>
-        ))}
-      </p>
+            <VltLogo size="calc(80 * var(--u))" scripted />
+          </div>
+          <h1 className="name" aria-label={NAME.join(' ')}>
+            {NAME.map((word, i) => (
+              <span className="word" key={word} aria-hidden="true">
+                {i > 0 && <span className="gap" />}
+                <span className="mask">
+                  <span className="initial">{word[0]}</span>
+                </span>
+                <span className="rest">{word.slice(1)}</span>
+              </span>
+            ))}
+          </h1>
+          <p className="slogan" aria-label={t('hero.aria')}>
+            <span className="slogan-from" aria-hidden="true">{t('hero.from')}</span>
+            <span className="slogan-strong" aria-hidden="true">{t('hero.a')}</span>
+            <span className="slogan-to" aria-hidden="true">{t('hero.to')}</span>
+            <span className="slogan-strong" aria-hidden="true">{t('hero.b')}</span>
+          </p>
+          <p className="roles" aria-label={t('hero.sub')}>
+            {roles.map((role, i) => (
+              <span key={role} className="role" aria-hidden="true">
+                {role}
+                {i < roles.length - 1 && <span className="role-sep">·</span>}
+              </span>
+            ))}
+          </p>
+        </div>
+      </div>
+      </div>
     </section>
   )
 }

@@ -49,7 +49,7 @@ export const postPath = post => `/blog/${encodeURIComponent(postSlugs.get(post.s
 export const openProject = repo => navigate(projectPath(repo))
 export const openPost = post => navigate(postPath(post))
 
-const SECTIONS = { '/': 'home', '/about': 'about', '/vlt': 'vlt', '/projects': 'projects', '/blog': 'blog' }
+const SECTIONS = { '/': 'home', '/about': 'about', '/vlt': 'vlt', '/projects': 'projects', '/online': 'online', '/blog': 'blog' }
 
 export const pathFor = view => Object.keys(SECTIONS).find(k => SECTIONS[k] === view) ?? '/'
 

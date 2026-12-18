@@ -1,0 +1,59 @@
+/* hoverlogo.css */
+/*****************************************************************************/
+
+.hover-logo {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.hover-logo .vlt-logo {
+  align-items: center;
+  height: calc(var(--cube-w) * 1.4);
+}
+
+.hover-logo .vlt-logo .vlt-cube {
+  transform-origin: left bottom;
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.hover-logo .vlt-logo .vlt-text {
+  transition: none;
+}
+
+.hover-logo .vlt-logo:hover .vlt-cube {
+  transform: none;
+}
+
+.hover-logo:not(.is-open) .vlt-logo:hover .vlt-text {
+  opacity: 0;
+}
+
+.hover-logo:is(.is-open, .is-closing) .vlt-logo .vlt-cube {
+  transform: scale(0.7);
+}
+
+.hover-logo:is(.is-open, .is-closing) .vlt-logo .vlt-text {
+  --fs: calc(var(--cube-w) * 1.1725);
+  left: calc(var(--cube-w) * 1.05);
+  bottom: calc(var(--fs) * -0.1415 + var(--cube-w) * 0.2729);
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.hover-logo.is-open .vlt-logo .vlt-char {
+  animation: vltCharIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(0.4s + var(--i) * 0.09s) backwards;
+}
+
+.hover-logo.is-closing .vlt-logo .vlt-char {
+  animation: navCharOut 0.55s cubic-bezier(0.7, 0, 0.84, 0) calc((2 - var(--i)) * 0.08s) both;
+}
+
+@keyframes navCharOut {
+  from { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); filter: blur(0); }
+  to   { opacity: 0; transform: translateY(0.35em); clip-path: inset(0 0 100% 0); filter: blur(3px); }
+}

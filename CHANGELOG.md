@@ -2,6 +2,15 @@
 
 Le funzionalità principali del sito, in ordine cronologico inverso.
 
+## 2026-12-18 — 0.1.7 / R181226
+
+- Nuovo logo vlT con lettere separate, in navbar, footer, About vlT e modale info.
+- Nuova animazione di ingresso identica a quella dell'app vlT live wallpaper: il cubo si disegna a tutto schermo, si rimpicciolisce, entrano le lettere vlT, il nome, lo slogan e i ruoli; poi tutto collassa nell'header, le lettere vlT escono e resta il cubo sopra il nome. Lo stesso movimento vale per il replay dell'hero.
+- Nuova pagina «Portali» con le card animate di nxget e pmxtools, che portano direttamente ai rispettivi siti; le card entrano in motion design.
+- Carosello competenze della home ridisegnato come fisarmonica orizzontale in stile vetro, con un colore per card.
+- Le card del blog dicono ora «Apri articolo» all'hover.
+- Caricamento più rapido: pagine caricate al bisogno e font ottimizzati, senza rimuovere effetti.
+
 ## 2026-12-05 — 0.1.6 / R051226
 
 - Progetti e articoli del blog si aprono ora in pagine dedicate, ognuna con il proprio link da condividere e raggiungibile direttamente. Gli indirizzi degli articoli sono brevi.

@@ -83,7 +83,7 @@ const AboutMe = ({ onNav }) => {
         title={t('aboutme.credly')}
       >
         <Vendor className="cert-card-mark" aria-hidden="true" />
-        <img className="cert-card-badge" src={b.image} alt="" loading="lazy" />
+        <img className="cert-card-badge" src={b.image} alt="" loading="lazy" decoding="async" />
         <span className="cert-card-body">
           <span className="cert-card-issuer">
             <Vendor className="cert-card-vendor" aria-hidden="true" />

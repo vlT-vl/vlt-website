@@ -123,7 +123,7 @@ const DashMini = ({ repos, repoImages, posts, onRepo, onPost }) => {
             <div className="ds-thumb ds-thumb--md ds-thumb--post">
               <TbArticle className="ds-thumb-icon" />
               {post.coverImage?.url && (
-                <img className="ds-thumb-photo ds-thumb-photo--cover" src={post.coverImage.url} alt="" loading="lazy" />
+                <img className="ds-thumb-photo ds-thumb-photo--cover" src={post.coverImage.url} alt="" loading="lazy" decoding="async" />
               )}
             </div>
             <div className="ds-slide-body">

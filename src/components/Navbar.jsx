@@ -1,5 +1,5 @@
 import '../css/navbar.css'
-import VltLogo from './VltLogo.jsx'
+import HoverLogo from './HoverLogo.jsx'
 import Theme from './Theme.jsx'
 import { SiGithub } from 'react-icons/si'
 import { FaLinkedinIn } from 'react-icons/fa'
@@ -11,13 +11,11 @@ const LINKEDIN_URL = 'https://it.linkedin.com/in/lorenzo-veronesi-8988ab18a'
 
 const Navbar = ({ view, onNav, onInfo, hidden = false }) => {
   const { t, lang } = useText()
-  const items = [['home', 'nav.home'], ['about', 'nav.about'], ['vlt', 'nav.vlt'], ['projects', 'nav.projects'], ['blog', 'nav.blog']]
+  const items = [['home', 'nav.home'], ['about', 'nav.about'], ['vlt', 'nav.vlt'], ['projects', 'nav.projects'], ['online', 'nav.online'], ['blog', 'nav.blog']]
 
   return (
   <nav className={`navbar${hidden ? ' navbar--hidden' : ''}`} aria-hidden={hidden || undefined}>
-    <button className="navbar-logo" onClick={() => onNav('home')} aria-label={t('nav.home')}>
-      <VltLogo size="1.75rem" />
-    </button>
+    <HoverLogo className="navbar-logo" size="1.75rem" onClick={() => onNav('home')} label={t('nav.home')} />
 
     <ul className="nav-links">
       {items.map(([v, key]) => (

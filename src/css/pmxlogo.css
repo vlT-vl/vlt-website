@@ -1,0 +1,59 @@
+.pl-term {
+  animation: pl-term-in .8s cubic-bezier(.22, 1, .36, 1) backwards;
+  animation-delay: calc(var(--pl-at, 0s) + .05s * var(--pl-k, 1));
+}
+
+.pl-dot {
+  animation: pl-fade .4s ease backwards;
+  animation-delay: calc(var(--pl-at, 0s) + var(--d) * var(--pl-k, 1));
+}
+
+.pl-prompt {
+  animation: pl-prompt-in .5s ease backwards;
+  animation-delay: calc(var(--pl-at, 0s) + .7s * var(--pl-k, 1));
+}
+
+.pl-type {
+  animation: pl-type-in .18s ease backwards;
+  animation-delay: calc(var(--pl-at, 0s) + (.9s + var(--c) * .05s) * var(--pl-k, 1));
+}
+
+.pl-pmx {
+  animation: pl-pmx-in .9s cubic-bezier(.22, 1, .36, 1) backwards;
+  animation-delay: calc(var(--pl-at, 0s) + 1.45s * var(--pl-k, 1));
+}
+
+@keyframes pl-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pl-term-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pl-prompt-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pl-type-in {
+  from { fill-opacity: 0; stroke-opacity: 0; }
+  to { fill-opacity: 1; stroke-opacity: 1; }
+}
+
+@keyframes pl-pmx-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-term,
+  .pl-dot,
+  .pl-prompt,
+  .pl-type,
+  .pl-pmx {
+    animation: none;
+  }
+}

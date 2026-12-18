@@ -49,7 +49,7 @@ export const RepoThumb = ({ repo, image, size = '' }) => (
         className="ds-thumb-photo"
         src={image}
         alt=""
-        loading="lazy"
+        loading="lazy" decoding="async"
         onError={e => { e.currentTarget.style.display = 'none' }}
       />
     )}
@@ -111,8 +111,10 @@ export const useRotation = (count, interval) => {
     const loop = now => {
       const dt = Math.min(now - last, 64)
       last = now
-      if (!paused.current && visible.current) acc += dt
-      if (bar) bar.style.transform = `scaleX(${Math.min(acc / interval, 1).toFixed(4)})`
+      if (!paused.current && visible.current) {
+        acc += dt
+        if (bar) bar.style.transform = `scaleX(${Math.min(acc / interval, 1).toFixed(4)})`
+      }
       if (acc >= interval) {
         setPrev(index)
         setIndex((index + 1) % count)

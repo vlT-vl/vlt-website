@@ -9,7 +9,7 @@ const RepoMark = ({ repo, image }) => {
         src={image}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        loading="lazy" decoding="async"
         onError={e => { e.currentTarget.style.display = 'none' }}
       />
     )

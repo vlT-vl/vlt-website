@@ -22,7 +22,7 @@ const whenFontFaceRegistered = () =>
 export const whenFontsReady = () => {
   if (typeof document === 'undefined' || !document.fonts?.load) return Promise.resolve()
   const loaded = whenFontFaceRegistered()
-    .then(() => Promise.all(FONT_FACES.map(face => document.fonts.load(face))))
+    .then(() => Promise.all([...FONT_FACES.map(face => document.fonts.load(face)), document.fonts.load('400 1em Nasalization')]))
     .catch(() => {})
   const cap = new Promise(resolve => setTimeout(resolve, FONT_WAIT_MS))
   return Promise.race([loaded, cap])

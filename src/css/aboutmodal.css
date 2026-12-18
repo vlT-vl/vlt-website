@@ -1,6 +1,5 @@
 /* aboutmodal.css                                                             */
 /*****************************************************************************/
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
 
 .amo-overlay {
   position: fixed;
@@ -140,23 +139,26 @@ html[data-theme='dark'] .amo-card {
 }
 
 .amo-logo-wrap {
+  --amo-cube: 1.6rem;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.8rem;
   align-self: center;
 }
 
 .amo-logo-wrap .vlt-logo--static {
-  width: calc(var(--cube-w) * 2.35);
+  cursor: default;
 }
 
 .amo-web {
   display: inline-flex;
+  align-items: baseline;
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.15rem;
+  font-size: calc(var(--amo-cube) * 1.35);
   font-weight: 300;
-  letter-spacing: 0.22em;
+  line-height: 1;
+  letter-spacing: 0.2em;
   text-transform: none;
   color: var(--text);
 }
@@ -174,7 +176,6 @@ html[data-theme='dark'] .amo-card {
 }
 
 .amo-web-letter--accent {
-  font-weight: 600;
   color: var(--accent);
 }
 

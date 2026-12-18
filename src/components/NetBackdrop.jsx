@@ -1,16 +1,13 @@
 import { useEffect, useRef } from 'react'
 import '../css/netbackdrop.css'
 import { NETWORK } from '../lib/network.js'
-import { PIECES } from './VltLogo.jsx'
 
 const reduceMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const MARK_MOTIONS = ['sheen', 'wave', 'glow', 'sheen-rev', 'flash']
-
 const NetBackdrop = ({ faint = false }) => {
   const rootRef = useRef(null)
-  const { W, H, edges, nodes, pulses, dots, rings, marks } = NETWORK
+  const { W, H, edges, nodes, pulses, dots, rings } = NETWORK
 
   useEffect(() => {
     const root = rootRef.current
@@ -116,35 +113,6 @@ const NetBackdrop = ({ faint = false }) => {
               ))}
             </g>
           )}
-        </svg>
-      </div>
-
-      <div className="net-layer net-layer--front" style={{ '--sp': 0.03 }}>
-        <svg className="net" viewBox={viewBox} preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <clipPath id="vlt-mark-clip">
-              {PIECES.map(({ id, d }) => <path key={id} d={d} />)}
-            </clipPath>
-          </defs>
-          {marks.map((m, i) => (
-            <g
-              key={i}
-              className={`net-mark net-mark--${MARK_MOTIONS[i % MARK_MOTIONS.length]}`}
-              style={{ '--d': `${m.delay}s`, '--b': `${m.breath}s`, '--p': `${m.phase}s` }}
-            >
-              <g transform={`translate(${m.x} ${m.y}) scale(${m.k}) translate(-182 -155.5)`}>
-                {PIECES.map(({ id, d }) => (
-                  <g key={id}>
-                    <path className="net-mark-fill" d={d} />
-                    <path className={`net-mark-light net-mark-light--${id}`} d={d} />
-                  </g>
-                ))}
-                <g clipPath="url(#vlt-mark-clip)">
-                  <rect className="net-mark-sheen" x="-90" y="-30" width="70" height="380" />
-                </g>
-              </g>
-            </g>
-          ))}
         </svg>
       </div>
 
