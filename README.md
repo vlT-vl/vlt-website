@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versione-0.1.7--R181226-blue?style=flat-square" alt="versione"/>
+  <img src="https://img.shields.io/badge/versione-0.1.8--R211226-blue?style=flat-square" alt="versione"/>
   <img src="https://img.shields.io/badge/react-19-61DAFB?style=flat-square&logo=react&logoColor=white" alt="react"/>
   <img src="https://img.shields.io/badge/vite-8-646CFF?style=flat-square&logo=vite&logoColor=white" alt="vite"/>
   <img src="https://img.shields.io/badge/licenza-proprietaria-critical?style=flat-square" alt="licenza"/>
@@ -48,7 +48,7 @@ Non richiede backend: i dati GitHub dei progetti e i post del blog vengono gener
 | **About Me** | Profilo con nome animato, pillole di contatto LinkedIn/Email (l'Email apre un modale con oggetto e testo precompilati e modificabili), testo con selettore laterale che segue il paragrafo letto, card «Dove lavoro», certificazioni Credly |
 | **About vlT** | Storia e filosofia del brand vlT, card di competenze infrastruttura e sviluppo |
 | **Progetti** | Card progetto con la stessa animazione hover della home (anteprima con linguaggi, file e commit), ricerca con pulsante di cancellazione, filtro per linguaggio dinamico rispetto alla ricerca. Ogni progetto ha una pagina dedicata (`/projects/<nome>`) con logo, riferimenti, licenza e due schede: info repo (README) e dettagli (linguaggi, file, commit, release) |
-| **Portali** | Card animate dei portali online (nxget e pmxtools), con logo animato e link diretto al sito |
+| **Portali** | Card animate dei portali online (nxget, pmxtools, nex tech hub, examgrid e StadiaUnlock), con logo animato e link diretto al sito; i portali privati sono segnalati e richiedono autorizzazione |
 | **Blog** | Card articolo orizzontali con la stessa animazione hover della home (copertina espansa), ricerca con pulsante di cancellazione, filtri per tag dinamici rispetto alla ricerca. Ogni articolo ha una pagina dedicata con indirizzo breve (`/blog/<slug>`), cover e testo completo |
 
 Tema chiaro/scuro selezionabile dal pulsante in navbar (persistito in localStorage, default sul tema di sistema). Accanto al tema, in navbar, ci sono il cambio lingua italiano/inglese (persistito in localStorage, default sulla lingua del browser; tutti i testi sono nel dizionario `src/lib/uiText.js`) e il pulsante info che apre il modale About. Il logo in footer e le label "Built with React & Vite" / versione aprono il modale **About vlT Website** con logo animato + wordmark "website", versione, build, data aggiornamento e elenco dipendenze.
@@ -262,9 +262,9 @@ Il workflow committa i JSON rigenerati (`permissions: contents: write`) così re
 
 | Campo | Valore |
 |---|---|
-| Versione | 0.1.7 |
-| Build | R181226 |
-| Aggiornato | 18 Dicembre 2026 |
+| Versione | 0.1.8 |
+| Build | R211226 |
+| Aggiornato | 21 Dicembre 2026 |
 
 ---
 

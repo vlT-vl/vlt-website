@@ -1,0 +1,54 @@
+.nth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nth-logo--stacked {
+  flex-direction: column;
+  gap: 0.28rem;
+  align-items: center;
+}
+
+.nth-logo-text {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35rem;
+  line-height: 1;
+}
+
+.nth-logo-nex {
+  font-family: 'Nasalization', 'Segoe UI', sans-serif;
+  font-size: 0.92em;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.08em;
+  animation:
+    nthFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both,
+    nthTextGlow 5s ease-in-out 0.5s infinite;
+}
+
+.nth-logo-techhub {
+  font-family: 'Nasalization', 'Segoe UI', sans-serif;
+  font-size: 1em;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  animation:
+    nthFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both,
+    nthTextGlow 5s ease-in-out 2.5s infinite;
+}
+
+@keyframes nthFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes nthTextGlow {
+  0%, 100% { text-shadow: 0 0 0px transparent; }
+  50%      { text-shadow: 0 0 12px rgba(109, 109, 208, 0.55), 0 0 24px rgba(0, 179, 107, 0.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nth-logo-nex,
+  .nth-logo-techhub { animation: none; }
+}

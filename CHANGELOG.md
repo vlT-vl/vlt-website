@@ -2,6 +2,12 @@
 
 Le funzionalità principali del sito, in ordine cronologico inverso.
 
+## 2026-12-21 — 0.1.8 / R211226
+
+- Pagina «Portali»: aggiunte le card di nex tech hub, examgrid e StadiaUnlock, ognuna con il proprio logo animato.
+- nex tech hub ed examgrid sono segnalati come privati: l'accesso richiede autorizzazione.
+- Le pagine si presentano subito complete anche quando vengono aperte direttamente dal loro indirizzo.
+
 ## 2026-12-18 — 0.1.7 / R181226
 
 - Nuovo logo vlT con lettere separate, in navbar, footer, About vlT e modale info.
