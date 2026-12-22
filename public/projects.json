@@ -11,7 +11,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "watchers_count": 0,
-      "size": 42728,
+      "size": 42730,
       "topics": [],
       "license": {
         "key": "other",
@@ -20,7 +20,7 @@
         "url": null,
         "node_id": "MDc6TGljZW5zZTA="
       },
-      "pushed_at": "2026-12-22T02:41:38Z",
+      "pushed_at": "2026-12-22T10:18:56Z",
       "updated_at": "2026-11-12T12:18:38Z",
       "archived": false,
       "fork": false,
@@ -90,13 +90,30 @@
             "html_url": "https://github.com/vlT-vl/nxget.packages/tree/api/scripts"
           },
           {
-            "sha": "c105b8c9ac96ef549716f617dc41742b7dc987e3",
+            "sha": "53b16d0f1bbb3f6f5a7d938954ce28fa8ca3a83e",
             "name": "v1",
             "type": "dir",
             "html_url": "https://github.com/vlT-vl/nxget.packages/tree/api/v1"
           }
         ],
         "commits": [
+          {
+            "sha": "384e387ffba3031cad4636ec620e2a604c41f60c",
+            "html_url": "https://github.com/vlT-vl/nxget.packages/commit/384e387ffba3031cad4636ec620e2a604c41f60c",
+            "commit": {
+              "message": "chore: update releases.json",
+              "author": {
+                "name": "github-actions[bot]",
+                "email": "github-actions[bot]@users.noreply.github.com",
+                "date": "2026-12-22T10:18:54Z"
+              },
+              "committer": {
+                "name": "github-actions[bot]",
+                "email": "github-actions[bot]@users.noreply.github.com",
+                "date": "2026-12-22T10:18:54Z"
+              }
+            }
+          },
           {
             "sha": "785db12f9d38db15f7ea0b1982b4477ac71f15e2",
             "html_url": "https://github.com/vlT-vl/nxget.packages/commit/785db12f9d38db15f7ea0b1982b4477ac71f15e2",
@@ -164,23 +181,6 @@
                 "date": "2026-12-20T19:21:27Z"
               }
             }
-          },
-          {
-            "sha": "8c8152eea046b125f7696956e6dbb0e22e71e3e2",
-            "html_url": "https://github.com/vlT-vl/nxget.packages/commit/8c8152eea046b125f7696956e6dbb0e22e71e3e2",
-            "commit": {
-              "message": "chore: update releases.json",
-              "author": {
-                "name": "github-actions[bot]",
-                "email": "github-actions[bot]@users.noreply.github.com",
-                "date": "2026-12-20T12:24:14Z"
-              },
-              "committer": {
-                "name": "github-actions[bot]",
-                "email": "github-actions[bot]@users.noreply.github.com",
-                "date": "2026-12-20T12:24:14Z"
-              }
-            }
           }
         ],
         "release": null
@@ -196,7 +196,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "watchers_count": 0,
-      "size": 28693,
+      "size": 28702,
       "topics": [],
       "license": {
         "key": "other",
@@ -205,7 +205,7 @@
         "url": null,
         "node_id": "MDc6TGljZW5zZTA="
       },
-      "pushed_at": "2026-12-22T00:27:03Z",
+      "pushed_at": "2026-12-22T05:25:45Z",
       "updated_at": "2026-11-12T15:19:04Z",
       "archived": false,
       "fork": false,
@@ -265,7 +265,7 @@
             "html_url": "https://github.com/vlT-vl/nex-tech-hub/blob/sourcecode/package.json"
           },
           {
-            "sha": "070d3274be3432a92cc3b174d9c5517b34611da4",
+            "sha": "87c5e4090e604b9e209932e34b9bf03a671eddb3",
             "name": "public",
             "type": "dir",
             "html_url": "https://github.com/vlT-vl/nex-tech-hub/tree/sourcecode/public"
@@ -302,6 +302,23 @@
           }
         ],
         "commits": [
+          {
+            "sha": "ad0d13d4894bc3436ef5c239c72c73bc33cae20a",
+            "html_url": "https://github.com/vlT-vl/nex-tech-hub/commit/ad0d13d4894bc3436ef5c239c72c73bc33cae20a",
+            "commit": {
+              "message": "chore(data): aggiorna CVE e news [skip ci]",
+              "author": {
+                "name": "github-actions[bot]",
+                "email": "github-actions[bot]@users.noreply.github.com",
+                "date": "2026-12-22T05:25:44Z"
+              },
+              "committer": {
+                "name": "github-actions[bot]",
+                "email": "github-actions[bot]@users.noreply.github.com",
+                "date": "2026-12-22T05:25:44Z"
+              }
+            }
+          },
           {
             "sha": "27f0963a6908a1ba0621ae759574eb0e588ab695",
             "html_url": "https://github.com/vlT-vl/nex-tech-hub/commit/27f0963a6908a1ba0621ae759574eb0e588ab695",
@@ -369,23 +386,6 @@
                 "date": "2026-12-20T21:25:36Z"
               }
             }
-          },
-          {
-            "sha": "3326af76bd092160185756c9776ecb13b9213397",
-            "html_url": "https://github.com/vlT-vl/nex-tech-hub/commit/3326af76bd092160185756c9776ecb13b9213397",
-            "commit": {
-              "message": "chore(data): aggiorna CVE e news [skip ci]",
-              "author": {
-                "name": "github-actions[bot]",
-                "email": "github-actions[bot]@users.noreply.github.com",
-                "date": "2026-12-20T17:06:51Z"
-              },
-              "committer": {
-                "name": "github-actions[bot]",
-                "email": "github-actions[bot]@users.noreply.github.com",
-                "date": "2026-12-20T17:06:51Z"
-              }
-            }
           }
         ],
         "release": null
@@ -401,7 +401,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "watchers_count": 0,
-      "size": 889,
+      "size": 1011,
       "topics": [],
       "license": {
         "key": "other",
@@ -410,7 +410,7 @@
         "url": null,
         "node_id": "MDc6TGljZW5zZTA="
       },
-      "pushed_at": "2026-12-21T23:25:16Z",
+      "pushed_at": "2026-12-22T05:16:53Z",
       "updated_at": "2026-11-12T10:09:40Z",
       "archived": false,
       "fork": false,
@@ -476,7 +476,7 @@
             "html_url": "https://github.com/vlT-vl/vlt-website/blob/sourcecode/package.json"
           },
           {
-            "sha": "31f1ec15d6fde7e7cea3f88f6cd0a30536852b4f",
+            "sha": "8d23e79b91d5d9b54ffd03da4c3b3d967d45d1b7",
             "name": "public",
             "type": "dir",
             "html_url": "https://github.com/vlT-vl/vlt-website/tree/sourcecode/public"
@@ -501,6 +501,23 @@
           }
         ],
         "commits": [
+          {
+            "sha": "71ab7ed7983be42a4de29fe27b0cbd12c35f3184",
+            "html_url": "https://github.com/vlT-vl/vlt-website/commit/71ab7ed7983be42a4de29fe27b0cbd12c35f3184",
+            "commit": {
+              "message": "chore: aggiorna projects.json, posts.json e credly.json [skip ci]",
+              "author": {
+                "name": "github-actions[bot]",
+                "email": "github-actions[bot]@users.noreply.github.com",
+                "date": "2026-12-22T05:16:52Z"
+              },
+              "committer": {
+                "name": "github-actions[bot]",
+                "email": "github-actions[bot]@users.noreply.github.com",
+                "date": "2026-12-22T05:16:52Z"
+              }
+            }
+          },
           {
             "sha": "40084696480a937a422d9ff0e5e499bf23b74209",
             "html_url": "https://github.com/vlT-vl/vlt-website/commit/40084696480a937a422d9ff0e5e499bf23b74209",
@@ -566,23 +583,6 @@
                 "name": "Lorenzo Veronesi",
                 "email": "vlt.vltech@gmail.com",
                 "date": "2026-12-21T10:03:05Z"
-              }
-            }
-          },
-          {
-            "sha": "22b8035270056828fd4d1eb7650ace4d7eba7f80",
-            "html_url": "https://github.com/vlT-vl/vlt-website/commit/22b8035270056828fd4d1eb7650ace4d7eba7f80",
-            "commit": {
-              "message": "vlt-website 0.1.7 R181226",
-              "author": {
-                "name": "Lorenzo Veronesi",
-                "email": "vlt.vltech@gmail.com",
-                "date": "2026-12-18T15:17:52Z"
-              },
-              "committer": {
-                "name": "Lorenzo Veronesi",
-                "email": "vlt.vltech@gmail.com",
-                "date": "2026-12-18T15:17:52Z"
               }
             }
           }
